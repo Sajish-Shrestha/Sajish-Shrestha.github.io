@@ -81,22 +81,76 @@ header a:hover {
   margin-top: clamp(8px, 6vh, 60px);
   max-width: 600px;
 }
-h1 {
-  font-size: clamp(68px, 10vw, 142px);
-  line-height: 0.8;
+/* The name: chunky letters, each one tilted a little on its own */
+.name {
+  font-family: 'Titan One', 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(78px, 7.3vw, 108px);
+  line-height: 0.98;
+  white-space: nowrap;
   rotate: -3deg;
   transform-origin: left;
 }
-h1 span {
-  display: block;
-  color: var(--pink);
-  -webkit-text-stroke: clamp(8px, 1vw, 14px) var(--ink);
-  paint-order: stroke fill;
-  filter: drop-shadow(0 7px 0 var(--ink));
+.name .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-h1 span + span {
+.name .first,
+.name .last {
+  display: block;
+  width: max-content;
+  filter: drop-shadow(0 0.06em 0 var(--ink));
+}
+.name .first {
+  color: var(--pink);
+  position: relative;
+  z-index: 1;
+}
+.name .last {
   color: var(--white);
-  margin-left: 0.18em;
+  margin-left: 0.06em;
+}
+.name i {
+  display: inline-block;
+  position: relative;
+  font-style: normal;
+  margin-right: 0.075em;
+  -webkit-text-stroke: 0.12em var(--ink);
+  paint-order: stroke fill;
+  rotate: -5deg;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+.name i:nth-child(even) {
+  rotate: 4deg;
+  translate: 0 0.04em;
+}
+.name i:nth-child(3n) {
+  rotate: -2deg;
+  translate: 0 -0.03em;
+}
+.name i:hover {
+  transform: translateY(-0.1em) scale(1.08, 0.96);
+}
+.name .eye {
+  position: absolute;
+  left: 50%;
+  top: -0.03em;
+  width: 0.47em;
+  height: 0.47em;
+  margin-left: -0.235em;
+  border: 0.06em solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+}
+.name .pupil {
+  --k: 0.28;
+  position: absolute;
+  inset: 0.085em;
+  border-radius: 50%;
+  background: var(--ink);
 }
 .intro p {
   font-size: clamp(17px, 1.4vw, 20px);
