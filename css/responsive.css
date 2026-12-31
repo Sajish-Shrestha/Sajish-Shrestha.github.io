@@ -1,0 +1,106 @@
+/* Smaller screens and reduced motion. Loaded last, so it wins */
+@media (max-width: 1100px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 510px;
+  }
+  .hero .wrap {
+    height: auto;
+  }
+  .hero canvas {
+    top: auto;
+    bottom: 0;
+    height: 520px;
+  }
+  .rays,
+  .flat {
+    left: 50%;
+  }
+  .rays {
+    top: 68%;
+  }
+  .flat {
+    top: auto;
+    bottom: 90px;
+    width: min(94vw, 460px);
+  }
+  header {
+    justify-content: center;
+  }
+  header a {
+    padding: 8px 11px;
+    font-size: 18px;
+  }
+  .intro {
+    margin-top: 14px;
+  }
+  .intro p {
+    margin: 8px 0 16px;
+  }
+  .intro .role {
+    margin-top: 26px;
+  }
+  .play {
+    position: static;
+    margin-top: 18px;
+  }
+  .hud {
+    flex-wrap: wrap;
+  }
+  .playing .tip {
+    display: none;
+  }
+  .shout {
+    left: 50%;
+    top: auto;
+    bottom: 330px;
+    font-size: 58px;
+  }
+  .work article,
+  .work article:nth-of-type(even),
+  .about .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+  .work article:nth-of-type(even) .shot {
+    order: 0;
+  }
+}
+@media (max-width: 700px) {
+  .hud {
+    gap: 6px;
+  }
+  .hud > * {
+    padding: 0 9px;
+    border-width: 3px;
+    font-size: 18px;
+  }
+  #score {
+    min-width: 0;
+  }
+  #sound {
+    font-size: 14px;
+  }
+  .hud > *::before {
+    font-size: 13px !important;
+  }
+  .play .btn {
+    padding: 4px 20px;
+    font-size: 21px;
+  }
+  .play .tip {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  .work article:hover .shot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,86 @@
+/* Colours, type and shared elements */
+:root {
+  color-scheme: light;
+  --ink: #1f0d2e;
+  --sun: #ffd91f;
+  --pink: #ff5cab;
+  --aqua: #7eeadd;
+  --grape: #6d35e0;
+  --lime: #b9f23d;
+  --hot: #ff6a2b;
+  --white: #fff;
+  --ex: 0;
+  --ey: 0;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--aqua);
+  color: var(--ink);
+  font:
+    500 18px/1.5 'Baloo 2',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: Modak, 'Baloo 2', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+h2 {
+  font-size: clamp(50px, 7vw, 92px);
+}
+h3 {
+  font-size: clamp(34px, 3.8vw, 50px);
+}
+p {
+  margin: 0;
+  max-width: 56ch;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.wrap {
+  width: min(1240px, 100% - 2 * max(16px, 5vw));
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 9;
+  background: var(--white);
+  padding: 10px 16px;
+}
+.pupil {
+  transform: translate(calc(var(--ex) * var(--k, 1) * 1px), calc(var(--ey) * var(--k, 1) * 1px));
+}
+svg {
+  display: block;
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(60px, 8vw, 110px);
+}

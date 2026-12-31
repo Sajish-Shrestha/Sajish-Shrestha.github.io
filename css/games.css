@@ -1,0 +1,126 @@
+/* Game list: videos, posters and descriptions */
+.work article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(44px, 6vw, 84px);
+}
+.work article p {
+  margin: 14px 0 0;
+}
+.work .meta {
+  font-weight: 800;
+  margin-top: 8px;
+}
+.work article:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+}
+.work article:nth-of-type(even) .shot {
+  order: 2;
+  rotate: 1.8deg;
+}
+.sub {
+  font-size: clamp(38px, 4.6vw, 60px);
+  margin-top: clamp(72px, 9vw, 130px);
+}
+.work .ktm {
+  margin-top: 36px;
+}
+.work .tall {
+  grid-template-columns: 340px minmax(0, 460px);
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .work .tall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.watch {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  background: var(--lime);
+  border: 4px solid var(--ink);
+  border-radius: 46% 54% 50% 50%/60% 55% 45% 40%;
+  box-shadow: 0 6px 0 var(--ink);
+  padding: 12px 28px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+}
+.watch::before {
+  content: '';
+  border-left: 18px solid var(--ink);
+  border-block: 11px solid transparent;
+}
+.video:hover .watch {
+  background: var(--sun);
+}
+.shot.player {
+  aspect-ratio: 9/16;
+  width: min(100%, 340px);
+  margin-inline: auto;
+  background: var(--ink);
+}
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.get {
+  margin-top: 20px;
+  background: var(--sun);
+}
+.more {
+  margin-top: clamp(48px, 6vw, 80px);
+  font-weight: 800;
+  font-size: 21px;
+}
+.shot {
+  display: block;
+  margin: 0;
+  position: relative;
+  rotate: -1.6deg;
+  border: 6px solid var(--ink);
+  border-radius: 46px 30px 52px 28px/34px 48px 30px 50px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: var(--sun);
+  box-shadow: 0 12px 0 var(--ink);
+}
+.work article:hover .shot:not(.film, .player) {
+  animation: jelly 0.55s;
+}
+.film {
+  background: var(--ink);
+}
+.film:focus-within {
+  outline: 4px solid var(--ink);
+  outline-offset: 6px;
+}
+@keyframes jelly {
+  30% {
+    transform: scale(1.04, 0.95);
+  }
+  55% {
+    transform: scale(0.97, 1.04);
+  }
+  80% {
+    transform: scale(1.01, 0.99);
+  }
+}
+.shot svg,
+.shot img,
+.shot video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}

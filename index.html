@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sajish Shrestha</title>
+    <meta
+      name="claude:search"
+      content="Personal portfolio website of a game developer with a playable 3D mini game, Bug Bash: cartoon bugs pop out of nine holes and visitors smash them with a giant hammer, like whack-a-mole, with combos, a boss and a timer. Below are games, about, skills and contact sections full of outlined monsters, in yellow, pink, aqua and purple."
+    />
+    <meta name="description" content="Sajish Shrestha, game developer. Games, skills and contact." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Modak&family=Baloo+2:wght@500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/games.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="js/page.js" defer></script>
+    <script type="module" src="js/game/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to games</a>
+
+    <div class="hero" id="top">
+      <div class="rays"></div>
+      <svg class="flat" viewBox="0 0 800 700" aria-hidden="true">
+        <path d="M60 420H740L790 690H10z" fill="#ff5cab" stroke="#1f0d2e" stroke-width="9" stroke-linejoin="round" />
+        <g fill="#1f0d2e">
+          <ellipse cx="220" cy="560" rx="90" ry="34" />
+          <ellipse cx="400" cy="560" rx="90" ry="34" />
+          <ellipse cx="580" cy="560" rx="90" ry="34" />
+        </g>
+        <rect
+          x="190"
+          y="60"
+          width="420"
+          height="330"
+          rx="50"
+          fill="#6d35e0"
+          stroke="#1f0d2e"
+          stroke-width="9"
+          stroke-linejoin="round"
+        />
+        <rect x="230" y="100" width="340" height="230" rx="36" fill="#1f0d2e" />
+        <circle cx="330" cy="195" r="56" fill="#fff" />
+        <circle cx="470" cy="195" r="62" fill="#fff" />
+        <circle class="pupil" cx="330" cy="195" r="25" fill="#1f0d2e" />
+        <circle class="pupil" cx="470" cy="195" r="28" fill="#1f0d2e" />
+        <path d="M330 285q70 30 140 0" fill="none" stroke="#b9f23d" stroke-width="12" stroke-linecap="round" />
+      </svg>
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <header>
+          <nav aria-label="Main">
+            <a href="#work">Games</a><a href="#about">About</a><a href="#skills">Skills</a
+            ><a href="#contact">Contact</a>
+          </nav>
+        </header>
+        <div class="intro">
+          <h1><span>Sajish</span> <span>Shrestha</span></h1>
+          <p class="role">
+            Game Developer | Pixel Pusher | Professional Bug <span style="white-space: nowrap">Summoner 💻🔥</span>
+          </p>
+          <p>
+            🎮 Turning caffeine into code and bugs into features. I build worlds, break reality, and occasionally
+            convince pixels to behave. Part-time dreamer, full-time bug creator. 🚀👾
+          </p>
+          <a class="btn" href="#work">See my games</a>
+        </div>
+        <div class="play" hidden>
+          <div class="hud" hidden>
+            <output id="score" aria-label="Score">0</output>
+            <output id="time" aria-label="Seconds left">45</output>
+            <output id="combo" aria-label="Combo">x1</output>
+            <button id="sound" type="button" aria-pressed="true">Sound on</button>
+          </div>
+          <button class="btn" id="play" type="button">Play Bug Bash</button>
+          <p class="tip">Smash the bugs. Leave the gifts alone, those are features.</p>
+        </div>
+        <p class="shout" role="status"></p>
+      </div>
+    </div>
+
+    <main>
+      <section class="work" id="work">
+        <div class="wrap">
+          <h2>My games</h2>
+
+          <article>
+            <div class="shot film">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/chaos-wars-poster.jpg"
+                src="media/chaos-wars-trailer.mp4"
+                aria-label="Chaos Wars trailer"
+              ></video>
+            </div>
+            <div>
+              <h3>Chaos Wars</h3>
+              <p class="meta">Arena brawler for 2 to 8 players</p>
+              <p>
+                Chaos Wars is a fast, top-down arena brawler for Android, made in Unity. Up to eight fighters dash,
+                blast and hook each other off the edge of hazard-filled stages, and the last-second saves are as fun as
+                the knockouts.
+              </p>
+              <p>
+                It has 96 abilities to mix, 8 arenas and 8 game modes, with bots for solo play and rooms for friends on
+                the same Wi-Fi.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <div class="shot film">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/ashbound-poster.jpg"
+                src="media/ashbound-trailer.mp4"
+                aria-label="Ashbound trailer"
+              ></video>
+            </div>
+            <div>
+              <h3>Ashbound</h3>
+              <p class="meta">Co-op action roguelite for up to 4 players</p>
+              <p>Ashbound is a co-op action roguelite made in Unity. One fire left. Four fools to carry it.</p>
+              <p>
+                Up to four players carry a living flame from a dusk-lit forest to a throne in deep night. Along the way
+                they dodge, counter and break bosses, and build stronger heroes from the loot they earn. Every run
+                starts fresh, with skill shards that stack into new builds. In the PvP arena, team roles, stun chains
+                and combo finishers decide the fight.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <div class="shot film">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/swinger-poster.jpg"
+                src="media/swinger-trailer.mp4"
+                aria-label="Swinger trailer"
+              ></video>
+            </div>
+            <div>
+              <h3>Swinger</h3>
+              <p class="meta">Endless swinging game for mobile</p>
+              <p>
+                Swinger is a fast 2D endless swinging game for mobile, made in Unity. Hold to latch on, release to fly,
+                and tap the other side to reverse mid-swing, dodging obstacles as the pace builds.
+              </p>
+              <p>
+                It has five playable characters and four themed worlds, each with its own weather and music that builds
+                as you play. Shields, coin magnets, coin streaks, a style shop and an online leaderboard keep players
+                chasing one more run.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <div class="shot film">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/hookwars-poster.jpg"
+                src="media/hookwars-trailer.mp4"
+                aria-label="HookWars gameplay video"
+              ></video>
+            </div>
+            <div>
+              <h3>HookWars</h3>
+              <p class="meta">Team hook battles for PC and Android</p>
+              <p>
+                HookWars is a fast, team-based hook arena game for PC and Android, made in Unity. Two teams face off
+                across a chasm on a floating island, throwing hooks to drag enemies over to their side, while dashing
+                and using Thorn Ward to counter incoming hooks.
+              </p>
+              <p>
+                Play against bots, over LAN or online. Four hook types, five arenas, and unlockable hooks and trails
+                give players plenty to work toward.
+              </p>
+              <p><strong>Built with:</strong> Unity, C#, URP, Unity Lobby, Relay, Leaderboards and Cloud Save</p>
+            </div>
+          </article>
+
+          <article class="tall">
+            <div class="shot film player">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/up-and-up-poster.jpg"
+                src="media/up-and-up-trailer.mp4"
+                aria-label="Up &amp; Up trailer"
+              ></video>
+            </div>
+            <div>
+              <h3>Up &amp; Up</h3>
+              <p class="meta">Hand-drawn arcade climber</p>
+              <p>
+                Draw lines, bounce higher, and dodge your way up through the clouds in this hand-drawn Unity arcade
+                climber.
+              </p>
+            </div>
+          </article>
+
+          <h2 class="sub" id="other">Other games</h2>
+          <article class="ktm">
+            <a
+              class="shot video"
+              style="background: #8fd8ff"
+              href="https://www.youtube.com/shorts/CSYKe9cl4OE"
+              data-video="CSYKe9cl4OE"
+              data-title="KTM Runner video"
+            >
+              <!-- to use a screenshot, swap this svg for <img src="..." alt=""> -->
+              <svg aria-hidden="true" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                <path
+                  d="M-10 230 90 110l60 70 90-120 100 140 70-60 110 110v90H-10z"
+                  fill="#fff"
+                  stroke="#1f0d2e"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M-10 250q170-60 330-10t330-20v150H-10z"
+                  fill="#ff5cab"
+                  stroke="#1f0d2e"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <g stroke="#1f0d2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M452 250h136v-60H452z" fill="#ffd91f" />
+                  <path d="M424 196q30-6 40-38h112q10 32 40 38z" fill="#d9321f" />
+                  <path d="M476 158h88v-34h-88z" fill="#ffd91f" />
+                  <path d="M452 128q26-6 34-32h68q8 26 34 32z" fill="#d9321f" />
+                  <path d="M520 96V64" fill="none" />
+                  <path d="M504 250v-34h32v34z" fill="#1f0d2e" />
+                </g>
+                <path
+                  d="M-10 288h660v80H-10z"
+                  fill="#6d35e0"
+                  stroke="#1f0d2e"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 326h60M150 326h60M280 326h60M410 326h60M540 326h60"
+                  stroke="#ffd91f"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <g stroke="#1f0d2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M372 300v-44M452 300v-44" fill="none" />
+                  <path d="M356 226h112v34H356z" fill="#ff6a2b" />
+                </g>
+                <path d="m376 226 20 34M412 226l20 34" stroke="#fff" stroke-width="12" />
+                <g transform="translate(212 170) rotate(12)">
+                  <path
+                    d="M-14 60-62 84-84 64M16 62l44 14 8 32"
+                    fill="none"
+                    stroke="#1f0d2e"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M-14 60-62 84-84 64M16 62l44 14 8 32"
+                    fill="none"
+                    stroke="#7eeadd"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <rect
+                    x="-46"
+                    y="-72"
+                    width="92"
+                    height="146"
+                    rx="46"
+                    fill="#b9f23d"
+                    stroke="#1f0d2e"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M-10-72q-16-22-34-26"
+                    fill="none"
+                    stroke="#1f0d2e"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="-48"
+                    cy="-100"
+                    r="11"
+                    fill="#ff6a2b"
+                    stroke="#1f0d2e"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M2 26q24 12 38-4"
+                    fill="none"
+                    stroke="#1f0d2e"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <circle
+                  cx="246"
+                  cy="142"
+                  r="32"
+                  fill="#fff"
+                  stroke="#1f0d2e"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <circle class="pupil" style="--k: 0.36" cx="246" cy="142" r="14" fill="#1f0d2e" />
+                <path
+                  d="M40 150h70M20 190h80M50 230h60"
+                  stroke="#1f0d2e"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="watch">Watch the video</span>
+            </a>
+            <div>
+              <h3>KTM Runner</h3>
+              <p class="meta">Arcade, 1K+ downloads on Google Play</p>
+              <p>A fast endless runner. Sprint, slide and jump the barriers while the pace keeps climbing.</p>
+              <a class="btn get" href="https://play.google.com/store/apps/details?id=com.PasaKasaCreations.KTMRunner"
+                >Get KTM Runner</a
+              >
+            </div>
+          </article>
+          <p class="more">
+            <a href="https://play.google.com/store/apps/developer?id=PasaKasa+Creations"
+              >See all my games on Google Play</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="about">
+        <svg class="drip" viewBox="0 0 1200 125" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            fill="#7eeadd"
+            d="M-20-20V22V44a37 34.04 0 0 0 74 0V34a25 21 0 0 1 50 0V24a25 23 0 0 0 50 0V34a20 16.8 0 0 1 40 0V62a46 42.32 0 0 0 92 0V34a28 23.52 0 0 1 56 0V34a27 24.84 0 0 0 54 0V34a20 16.8 0 0 1 40 0V52a42 38.64 0 0 0 84 0V34a25 21 0 0 1 50 0V82a25 23 0 0 0 50 0V34a22 18.48 0 0 1 44 0V40a52 47.84 0 0 0 104 0V34a27 22.68 0 0 1 54 0V60a31 28.52 0 0 0 62 0V34a20 16.8 0 0 1 40 0V28a25 23 0 0 0 50 0V34a23 19.32 0 0 1 46 0V66a44 40.48 0 0 0 88 0V34a25 21 0 0 1 50 0V38a33 30.36 0 0 0 66 0V34a20 16.8 0 0 1 40 0V50a40 36.8 0 0 0 80 0V34a20 16.8 0 0 1 40 0V-20z"
+          />
+        </svg>
+        <div class="wrap">
+          <div id="about">
+            <h2>About me</h2>
+            <p>
+              I’ve always been fascinated by games—not just playing them, but imagining the worlds behind them. The idea
+              of creating my own worlds, designing unique mechanics, and giving players experiences of their own has
+              always excited me.
+            </p>
+            <p>
+              That curiosity eventually grew into a passion for game development, where I get to turn imagination into
+              something playable, one line of code at a time.
+            </p>
+          </div>
+          <div id="skills">
+            <h2>Skills</h2>
+            <ul>
+              <li>Unity</li>
+              <li>C#</li>
+              <li>Blender</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <svg class="drip" viewBox="0 0 1200 125" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            fill="#6d35e0"
+            d="M-20-20V22V44a37 34.04 0 0 0 74 0V34a25 21 0 0 1 50 0V24a25 23 0 0 0 50 0V34a20 16.8 0 0 1 40 0V62a46 42.32 0 0 0 92 0V34a28 23.52 0 0 1 56 0V34a27 24.84 0 0 0 54 0V34a20 16.8 0 0 1 40 0V52a42 38.64 0 0 0 84 0V34a25 21 0 0 1 50 0V82a25 23 0 0 0 50 0V34a22 18.48 0 0 1 44 0V40a52 47.84 0 0 0 104 0V34a27 22.68 0 0 1 54 0V60a31 28.52 0 0 0 62 0V34a20 16.8 0 0 1 40 0V28a25 23 0 0 0 50 0V34a23 19.32 0 0 1 46 0V66a44 40.48 0 0 0 88 0V34a25 21 0 0 1 50 0V38a33 30.36 0 0 0 66 0V34a20 16.8 0 0 1 40 0V50a40 36.8 0 0 0 80 0V34a20 16.8 0 0 1 40 0V-20z"
+          />
+        </svg>
+        <div class="wrap">
+          <h2>Get in touch</h2>
+          <p>Got a game that needs making? Write to me.</p>
+          <a class="mail" href="mailto:shresthasajish44@gmail.com">shresthasajish44@gmail.com</a>
+          <ul>
+            <li><a href="https://github.com/Sajish-Shrestha">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/sajish-shrestha-0aa6a118b/">LinkedIn</a></li>
+            <li><a href="https://play.google.com/store/apps/developer?id=PasaKasa+Creations">Google Play</a></li>
+          </ul>
+          <svg class="peek" viewBox="0 0 760 260" aria-hidden="true">
+            <path
+              d="M150 270Q140 60 380 56t230 214z"
+              fill="#7eeadd"
+              stroke="#1f0d2e"
+              stroke-width="7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+            <path
+              d="M300 62Q270 20 292 6M452 62q34-40 10-56"
+              fill="none"
+              stroke="#1f0d2e"
+              stroke-width="7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+            <path
+              d="M60 270V120q0-26 20-26t20 26v50-70q0-26 20-26t20 26v80q24-20 34 2l-30 88zM700 270V120q0-26-20-26t-20 26v50-70q0-26-20-26t-20 26v80q-24-20-34 2l30 88z"
+              fill="#7eeadd"
+              stroke="#1f0d2e"
+              stroke-width="7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+            <g>
+              <circle cx="310" cy="146" r="54" fill="#fff" stroke="#1f0d2e" stroke-width="7" />
+              <circle class="pupil" cx="310" cy="146" r="24" fill="#1f0d2e" />
+            </g>
+            <g>
+              <circle cx="444" cy="140" r="66" fill="#fff" stroke="#1f0d2e" stroke-width="7" />
+              <circle class="pupil" cx="444" cy="140" r="30" fill="#1f0d2e" />
+            </g>
+            <path
+              d="M306 232q70 26 150-4"
+              fill="none"
+              stroke="#1f0d2e"
+              stroke-width="7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+            <path
+              d="m350 242 12 22 18-20z"
+              fill="#fff"
+              stroke="#1f0d2e"
+              stroke-width="7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap">© 2026 Sajish Shrestha</div></footer>
+  </body>
+</html>
