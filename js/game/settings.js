@@ -18,6 +18,7 @@ export const RANKS = [
   [4000, 'Lead exterminator'],
   [9000, 'Professional Bug Summoner'],
 ];
+export const BROTH = 0.34; // height of the soup, where bugs come up
 // Colours of the 3D scene
 export const C = {
   ink: 0x1f0d2e,
@@ -31,4 +32,14 @@ export const C = {
   sun: 0xffd91f,
   white: 0xffffff,
   tongue: 0xff5470,
+  red: 0xf2452f,
+  teal: 0x1f9c94,
+  navy: 0x2f3b86,
+  cream: 0xfff0d2,
+  wood: 0xc97b43,
+  bark: 0x8a4a2b,
+  broth: 0xf2a33c,
+  noodle: 0xffdf86,
+  leaf: 0x57b947,
+  steel: 0xb9c3da,
 };

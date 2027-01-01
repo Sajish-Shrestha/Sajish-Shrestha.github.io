@@ -6,14 +6,14 @@
     <title>Sajish Shrestha</title>
     <meta
       name="claude:search"
-      content="Personal portfolio website of a game developer with a playable 3D mini game, Bug Bash: cartoon bugs pop out of nine holes and visitors smash them with a giant hammer, like whack-a-mole, with combos, a boss and a timer. Below are games, about, skills and contact sections full of outlined monsters, in yellow, pink, aqua and purple."
+      content="Personal portfolio website of a game developer with a playable 3D mini game, Bug Bash: cartoon bugs climb out of nine bowls of ramen and visitors smash them with a giant mallet, like whack-a-mole, with combos, a boss and a timer. Below are games, about, skills and contact sections styled like manga panels. The first screen is a messy anime bedroom at sunset with a television that has a face."
     />
     <meta name="description" content="Sajish Shrestha, game developer. Games, skills and contact." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Modak&family=Titan+One&family=Baloo+2:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Potta+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap"
     />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/hero.css" />
@@ -35,33 +35,31 @@
     <a class="skip" href="#work">Skip to games</a>
 
     <div class="hero" id="top">
-      <div class="rays"></div>
       <svg class="flat" viewBox="0 0 800 700" aria-hidden="true">
-        <path d="M60 420H740L790 690H10z" fill="#ff5cab" stroke="#1f0d2e" stroke-width="9" stroke-linejoin="round" />
-        <g fill="#1f0d2e">
-          <ellipse cx="220" cy="560" rx="90" ry="34" />
-          <ellipse cx="400" cy="560" rx="90" ry="34" />
-          <ellipse cx="580" cy="560" rx="90" ry="34" />
+        <g stroke="#1f0d2e" stroke-width="8" stroke-linejoin="round">
+          <path d="M90 40H710V330H90z" fill="#ffc27a" />
+          <path d="M94 326V250l90-90 80 90 120-130 110 120 90-70 122 110v46z" fill="#a58fd6" stroke="none" />
+          <path d="M60 30h90l30 320H90zM740 30h-90l-30 320h90z" fill="#ff6a2b" />
+          <rect x="230" y="110" width="340" height="280" rx="18" fill="#1f9c94" />
+          <rect x="258" y="138" width="284" height="200" rx="10" fill="#1f0d2e" />
+          <path d="M70 430H730L780 640H20z" fill="#c97b43" />
+          <g fill="#f2a33c">
+            <ellipse cx="220" cy="480" rx="78" ry="26" />
+            <ellipse cx="400" cy="480" rx="78" ry="26" />
+            <ellipse cx="580" cy="480" rx="78" ry="26" />
+            <ellipse cx="195" cy="570" rx="90" ry="32" />
+            <ellipse cx="400" cy="570" rx="90" ry="32" />
+            <ellipse cx="605" cy="570" rx="90" ry="32" />
+          </g>
         </g>
-        <rect
-          x="190"
-          y="60"
-          width="420"
-          height="330"
-          rx="50"
-          fill="#6d35e0"
-          stroke="#1f0d2e"
-          stroke-width="9"
-          stroke-linejoin="round"
-        />
-        <rect x="230" y="100" width="340" height="230" rx="36" fill="#1f0d2e" />
-        <circle cx="330" cy="195" r="56" fill="#fff" />
-        <circle cx="470" cy="195" r="62" fill="#fff" />
-        <circle class="pupil" cx="330" cy="195" r="25" fill="#1f0d2e" />
-        <circle class="pupil" cx="470" cy="195" r="28" fill="#1f0d2e" />
-        <path d="M330 285q70 30 140 0" fill="none" stroke="#b9f23d" stroke-width="12" stroke-linecap="round" />
+        <circle cx="340" cy="220" r="50" fill="#fff" />
+        <circle cx="460" cy="220" r="56" fill="#fff" />
+        <circle class="pupil" cx="340" cy="220" r="22" fill="#1f0d2e" />
+        <circle class="pupil" cx="460" cy="220" r="25" fill="#1f0d2e" />
+        <path d="M340 300q60 24 120 0" fill="none" stroke="#ff5470" stroke-width="12" stroke-linecap="round" />
       </svg>
       <canvas aria-hidden="true"></canvas>
+      <div class="lines"></div>
       <div class="wrap">
         <header>
           <nav aria-label="Main">
@@ -88,7 +86,7 @@
           <p class="role">
             Game Developer | Pixel Pusher | Professional Bug <span style="white-space: nowrap">Summoner 💻🔥</span>
           </p>
-          <p>
+          <p class="bubble">
             🎮 Turning caffeine into code and bugs into features. I build worlds, break reality, and occasionally
             convince pixels to behave. Part-time dreamer, full-time bug creator. 🚀👾
           </p>
@@ -102,7 +100,7 @@
             <button id="sound" type="button" aria-pressed="true">Sound on</button>
           </div>
           <button class="btn" id="play" type="button">Play Bug Bash</button>
-          <p class="tip">Smash the bugs. Leave the gifts alone, those are features.</p>
+          <p class="tip">Bugs in the ramen! Smash them, but spare the gifts.</p>
         </div>
         <p class="shout" role="status"></p>
       </div>
@@ -111,7 +109,7 @@
     <main>
       <section class="work" id="work">
         <div class="wrap">
-          <h2>My games</h2>
+          <h2>My games <span class="jp" lang="ja" aria-hidden="true">ゲーム</span></h2>
 
           <article>
             <div class="shot film">
@@ -386,15 +384,12 @@
       </section>
 
       <section class="about">
-        <svg class="drip" viewBox="0 0 1200 125" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            fill="#7eeadd"
-            d="M-20-20V22V44a37 34.04 0 0 0 74 0V34a25 21 0 0 1 50 0V24a25 23 0 0 0 50 0V34a20 16.8 0 0 1 40 0V62a46 42.32 0 0 0 92 0V34a28 23.52 0 0 1 56 0V34a27 24.84 0 0 0 54 0V34a20 16.8 0 0 1 40 0V52a42 38.64 0 0 0 84 0V34a25 21 0 0 1 50 0V82a25 23 0 0 0 50 0V34a22 18.48 0 0 1 44 0V40a52 47.84 0 0 0 104 0V34a27 22.68 0 0 1 54 0V60a31 28.52 0 0 0 62 0V34a20 16.8 0 0 1 40 0V28a25 23 0 0 0 50 0V34a23 19.32 0 0 1 46 0V66a44 40.48 0 0 0 88 0V34a25 21 0 0 1 50 0V38a33 30.36 0 0 0 66 0V34a20 16.8 0 0 1 40 0V50a40 36.8 0 0 0 80 0V34a20 16.8 0 0 1 40 0V-20z"
-          />
+        <svg class="cut" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#fff3dc" d="M-20-20H1220V14L-20 92z" />
         </svg>
         <div class="wrap">
           <div id="about">
-            <h2>About me</h2>
+            <h2>About me <span class="jp" lang="ja" aria-hidden="true">自己紹介</span></h2>
             <p>
               I’ve always been fascinated by games—not just playing them, but imagining the worlds behind them. The idea
               of creating my own worlds, designing unique mechanics, and giving players experiences of their own has
@@ -406,7 +401,7 @@
             </p>
           </div>
           <div id="skills">
-            <h2>Skills</h2>
+            <h2>Skills <span class="jp" lang="ja" aria-hidden="true">スキル</span></h2>
             <ul>
               <li>Unity</li>
               <li>C#</li>
@@ -417,14 +412,11 @@
       </section>
 
       <section class="contact" id="contact">
-        <svg class="drip" viewBox="0 0 1200 125" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            fill="#6d35e0"
-            d="M-20-20V22V44a37 34.04 0 0 0 74 0V34a25 21 0 0 1 50 0V24a25 23 0 0 0 50 0V34a20 16.8 0 0 1 40 0V62a46 42.32 0 0 0 92 0V34a28 23.52 0 0 1 56 0V34a27 24.84 0 0 0 54 0V34a20 16.8 0 0 1 40 0V52a42 38.64 0 0 0 84 0V34a25 21 0 0 1 50 0V82a25 23 0 0 0 50 0V34a22 18.48 0 0 1 44 0V40a52 47.84 0 0 0 104 0V34a27 22.68 0 0 1 54 0V60a31 28.52 0 0 0 62 0V34a20 16.8 0 0 1 40 0V28a25 23 0 0 0 50 0V34a23 19.32 0 0 1 46 0V66a44 40.48 0 0 0 88 0V34a25 21 0 0 1 50 0V38a33 30.36 0 0 0 66 0V34a20 16.8 0 0 1 40 0V50a40 36.8 0 0 0 80 0V34a20 16.8 0 0 1 40 0V-20z"
-          />
+        <svg class="cut" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#ff7a3d" d="M-20-20H1220V14L-20 92z" />
         </svg>
         <div class="wrap">
-          <h2>Get in touch</h2>
+          <h2>Get in touch <span class="jp" lang="ja" aria-hidden="true">連絡</span></h2>
           <p>Got a game that needs making? Write to me.</p>
           <a class="mail" href="mailto:shresthasajish44@gmail.com">shresthasajish44@gmail.com</a>
           <ul>
@@ -433,6 +425,19 @@
             <li><a href="https://play.google.com/store/apps/developer?id=PasaKasa+Creations">Google Play</a></li>
           </ul>
           <svg class="peek" viewBox="0 0 760 260" aria-hidden="true">
+            <g fill="#171b4d">
+              <path
+                d="M-900 260V190h90v-30h70v44h110v-60h80v40h90v-24h70v50h100v-66h70v36h90v-20h130v100zM760 260V180h80v-34h70v48h110v-30h80v-34h60v70h100v-46h90v30h80v-40h70v60h100v56zM0 260V176h70v-26h60v40h60v-50h70v34h90v-44h60v60h90v-46h70v30h60v-44h60v56h70v74z"
+              />
+              <path
+                d="M44 150h122l-26-34H70zM66 112h78l-18-30H84zM100 82V56h8v26zM594 140h122l-26-34h-70zM616 102h78l-18-30h-42zM650 72V46h8v26z"
+              />
+            </g>
+            <g fill="#ffd24a">
+              <path
+                d="M-60 190h14v18h-14zM-170 214h14v16h-14zM-290 180h14v18h-14zM-420 206h14v18h-14zM860 176h14v18h-14zM985 216h14v16h-14zM1110 190h14v18h-14zM1250 214h14v18h-14zM20 200h14v18H20zM84 176h12v16H84zM208 160h14v18h-14zM690 150h12v16h-12zM520 170h14v18h-14zM610 166h14v18h-14z"
+              />
+            </g>
             <path
               d="M150 270Q140 60 380 56t230 214z"
               fill="#7eeadd"

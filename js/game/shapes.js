@@ -46,7 +46,27 @@ export const mesh = (parts) => {
 export const ball = (r, x, y, z, color, line) =>
   paint(new THREE.SphereGeometry(r, 14, 10).translate(x, y, z), color, line);
 export const eye = (r, x, y, z) => [ball(r, x, y, z, C.white), ball(r * 0.5, x + r * 0.12, y, z + r * 0.62, C.ink, 0)]; // looks at the visitor
-export const box = (w, h, d, x, y, z, color) => paint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), color);
+export const box = (w, h, d, x, y, z, color, line) =>
+  paint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), color, line);
+// moves a list of shapes: position, size, then turn (y), tip (x) and lean (z)
+export const place = (list, x, y, z, scale = 1, turn = 0, tip = 0, lean = 0) => {
+  const m = new THREE.Matrix4().compose(
+    new THREE.Vector3(x, y, z),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(tip, turn, lean, 'YXZ')),
+    new THREE.Vector3(scale, scale, scale),
+  );
+  return list.map((g) => g.applyMatrix4(m));
+};
+// a flat shape from [x, y] points, standing up with the given thickness
+export const cutout = (points, depth, color, line) =>
+  paint(
+    new THREE.ExtrudeGeometry(new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y))), {
+      depth,
+      bevelEnabled: false,
+    }),
+    color,
+    line,
+  );
 export const T = Math.PI * 2;
 export const slab = (w, d, r, h, y, color, line) => {
   const a = w / 2,

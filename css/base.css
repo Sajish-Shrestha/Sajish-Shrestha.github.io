@@ -2,13 +2,16 @@
 :root {
   color-scheme: light;
   --ink: #1f0d2e;
-  --sun: #ffd91f;
+  --sun: #ffd24a;
   --pink: #ff5cab;
-  --aqua: #7eeadd;
+  --aqua: #8ed6cd;
   --grape: #6d35e0;
   --lime: #b9f23d;
   --hot: #ff6a2b;
   --white: #fff;
+  --paper: #fff3dc;
+  --dusk: #ff7a3d;
+  --night: #2a2f78;
   --ex: 0;
   --ey: 0;
 }
@@ -21,10 +24,10 @@ html {
 }
 body {
   margin: 0;
-  background: var(--aqua);
+  background: var(--paper);
   color: var(--ink);
   font:
-    500 18px/1.5 'Baloo 2',
+    500 17px/1.6 'M PLUS Rounded 1c',
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -32,17 +35,17 @@ body {
 h1,
 h2,
 h3 {
-  font-family: Modak, 'Baloo 2', system-ui, sans-serif;
+  font-family: 'Potta One', 'M PLUS Rounded 1c', system-ui, sans-serif;
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.05;
   margin: 0;
   letter-spacing: 0.01em;
 }
 h2 {
-  font-size: clamp(50px, 7vw, 92px);
+  font-size: clamp(44px, 6vw, 80px);
 }
 h3 {
-  font-size: clamp(34px, 3.8vw, 50px);
+  font-size: clamp(30px, 3.4vw, 44px);
 }
 p {
   margin: 0;
@@ -55,7 +58,7 @@ a {
 :focus-visible {
   outline: 4px solid var(--ink);
   outline-offset: 4px;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .wrap {
   width: min(1240px, 100% - 2 * max(16px, 5vw));
@@ -77,6 +80,18 @@ a {
 }
 svg {
   display: block;
+}
+/* small Japanese word beside a heading */
+.jp {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.3em;
+  padding: 0.25em 0.55em 0.3em;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.3em;
+  line-height: 1;
+  rotate: -4deg;
 }
 
 section {

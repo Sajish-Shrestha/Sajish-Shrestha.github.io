@@ -1,91 +1,77 @@
-// Everything that stands still: the board, the computer and its face, the props, and the dancing bean.
+// The game's table, the television with a face, and the bean that dances on it.
 import * as THREE from 'three';
 import { C } from './settings.js';
-import { paint, mesh, ball, eye, box, slab, disc } from './shapes.js';
+import { paint, mesh, ball, box, slab, disc, place } from './shapes.js';
 
 export function buildWorld(scene) {
   const parts = [];
-  const put = (list, x, y, z, scale = 1, turn = 0) => {
-    const m = new THREE.Matrix4()
-      .makeTranslation(x, y, z)
-      .multiply(new THREE.Matrix4().makeRotationY(turn))
-      .multiply(new THREE.Matrix4().makeScale(scale, scale, scale));
-    for (const g of list) parts.push(g.applyMatrix4(m));
-  };
-  // --- Props
-  const stalk = () => [
-    // an eye on a wobbly stalk
-    ...[0, 1, 2, 3, 4].map((i) =>
-      ball(0.17 - i * 0.012, Math.sin(i * 1.1) * 0.13, i * 0.27, 0, i % 2 ? C.lime : C.aqua),
-    ),
-    ...eye(0.42, 0.02, 1.62, 0),
-  ];
-  const shroom = () => [
-    paint(new THREE.CylinderGeometry(0.2, 0.3, 0.9, 12).translate(0, 0.4, 0), C.white),
-    paint(
-      new THREE.SphereGeometry(0.72, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.95, 1).translate(0, 0.78, 0),
-      C.hot,
-    ),
-    ...[
-      [-0.36, 1.12, 0.46],
-      [0.12, 1.22, 0.54],
-      [0.45, 0.98, 0.4],
-    ].map(([x, y, z]) => ball(0.13, x, y, z, C.sun, 0)),
-    ball(0.045, -0.09, 0.5, 0.25, C.ink, 0),
-    ball(0.045, 0.09, 0.5, 0.25, C.ink, 0),
-  ];
-  const tentacle = () =>
-    Array.from({ length: 9 }, (_, i) =>
-      ball(0.34 - i * 0.03, Math.sin(i * 0.55) * 0.42, i * 0.25, 0, i % 2 ? C.grape : C.aqua),
-    );
-  const tooth = () => [
-    paint(new THREE.CylinderGeometry(0.62, 0.42, 1.3, 14).translate(0, 0.6, 0), C.white),
-    ball(0.3, -0.3, 1.28, 0, C.white),
-    ball(0.3, 0.3, 1.28, 0, C.white),
-    box(0.3, 0.55, 0.08, 0, 0.26, 0.5, C.hot),
-    ball(0.12, 0.22, 0.95, 0.52, C.aqua),
-    ball(0.12, -0.22, 0.95, 0.52, C.aqua),
-  ];
 
-  // --- Board: a pink slab on monster feet, with nine holes
-  parts.push(slab(7, 5.6, 1.1, 1.2, -1.2, C.pink, 0.06), slab(7.3, 5.9, 1.2, 0.5, -1.45, 0xe0287f, 0.06));
-  for (const x of [-2.5, 2.5])
-    for (const z of [-1.8, 2])
-      parts.push(
-        paint(new THREE.SphereGeometry(0.6, 16, 12).scale(1.1, 0.7, 1.3).translate(x, -1.75, z + 0.35), C.hot),
-      );
-  for (const [x, z] of [
-    [-1, -0.9],
-    [1, -0.9],
-    [-1, 0.9],
-    [1, 0.9],
-    [-3, -0.9],
-    [3, -0.9],
-    [-3, 0.9],
-    [3, 0.9],
-  ])
-    parts.push(disc(0.13, 0.03, x, 0.01, z, 0xe0287f));
+  // --- The kotatsu: a low table with a quilt, and nine bowls of ramen that the bugs climb out of
+  const quilt = slab(7.3, 5.9, 1.2, 1.45, -1.9, C.red, 0.06);
+  const q = quilt.attributes.position;
+  for (let i = 0; i < q.count; i++) if (q.getY(i) < -1) q.setXYZ(i, q.getX(i) * 1.1, q.getY(i), q.getZ(i) * 1.1);
+  quilt.computeVertexNormals();
+  parts.push(quilt, slab(7.5, 6.1, 1.2, 0.14, -0.62, C.cream, 0.05), slab(7, 5.6, 0.7, 0.48, -0.48, C.wood, 0.06));
+  for (const z of [-2.1, -0.9, 0.9, 2.1]) parts.push(box(6.2, 0.02, 0.05, 0, 0.005, z, C.bark, 0));
+  const fishcake = (r) => [
+    disc(r, 0.09, 0, 0, 0, C.white, 0.02),
+    paint(
+      new THREE.TorusGeometry(r * 0.45, r * 0.13, 5, 14, 4.6).rotateX(Math.PI / 2).translate(0, 0.04, 0),
+      C.pink,
+      0,
+    ),
+  ];
+  const bowl = (color, turn) => [
+    paint(new THREE.CylinderGeometry(0.8, 0.5, 0.4, 28).translate(0, 0.2, 0), color),
+    paint(new THREE.TorusGeometry(0.77, 0.05, 6, 32).rotateX(Math.PI / 2).translate(0, 0.41, 0), C.white, 0.02),
+    disc(0.73, 0.03, 0, 0.4, 0, C.broth),
+    ...place(
+      [
+        ...[0.34, 0.45, 0.56].map((r) =>
+          paint(new THREE.TorusGeometry(r, 0.035, 5, 18, 2.2).rotateX(Math.PI / 2).translate(0, 0.43, 0), C.noodle, 0),
+        ),
+        ...place(fishcake(0.17), 0.1, 0.45, -0.55),
+        ...place([ball(0.17, 0, 0, 0, C.white, 0.02), ball(0.1, 0, 0.1, 0, C.sun, 0)], -0.5, 0.4, -0.25),
+        ...[-0.2, 0, 0.2].map((x) => box(0.1, 0.04, 0.1, 0.5 + x * 0.3, 0.43, -0.2 + x, C.leaf, 0)),
+      ],
+      0,
+      0,
+      0,
+      1,
+      turn,
+    ),
+  ];
   const spots = [];
-  for (const z of [-1.75, 0, 1.75])
-    for (const x of [-2.1, 0, 2.1]) {
-      parts.push(disc(0.9, 0.05, x, 0.02, z, C.pale), disc(0.74, 0.05, x, 0.04, z, C.ink));
+  const glaze = [C.teal, C.navy, C.red];
+  for (const [row, z] of [-1.75, 0, 1.75].entries())
+    for (const [column, x] of [-2.1, 0, 2.1].entries()) {
+      parts.push(...place(bowl(glaze[(row + column) % 3], (row * 3 + column) * 0.4 - 1.2), x, 0, z));
       spots.push([x, z]);
     }
 
-  // --- The computer the bugs live in
+  // --- The old television, on a cabinet with a drawer that never shuts
   parts.push(
-    box(4.5, 3.3, 1.5, 0, 1.75, -4.1, C.grape),
-    box(4.9, 0.45, 2, 0, -0.1, -4.1, C.deep),
-    box(3.8, 2.5, 0.1, 0, 1.9, -3.33, C.ink, 0),
+    box(5.6, 1.75, 1.9, 0, -1.02, -4.2, C.bark),
+    box(4.3, 3.2, 1.5, 0, 1.5, -4.1, C.teal),
+    box(3.75, 2.55, 0.1, 0, 1.75, -3.33, C.ink, 0),
+    box(3.9, 0.12, 0.12, 0, 0.32, -3.32, C.cream, 0),
+    ball(0.13, 1.75, 0.1, -3.32, C.sun),
+    ball(0.13, 1.35, 0.1, -3.32, C.red),
+    ...[-0.45, 0.45].map((lean) =>
+      paint(
+        new THREE.CylinderGeometry(0.035, 0.035, 1.5, 6).translate(0, 0.75, 0).rotateZ(lean).translate(1.1, 3.1, -4.3),
+        C.ink,
+        0,
+      ),
+    ),
+    ball(0.1, 1.1 - 0.65, 4.45, -4.3, C.red),
+    ball(0.1, 1.1 + 0.65, 4.45, -4.3, C.red),
+    ball(0.2, 1.1, 3.1, -4.3, C.cream),
   );
-  parts.push(ball(0.13, 1.75, 0.4, -3.32, C.lime), ball(0.13, 1.35, 0.4, -3.32, C.hot));
-  put(tentacle(), -2.95, -0.4, -3.6, 1.15);
-  put(shroom(), 3.05, -0.5, -3.3, 1.15);
-  put(stalk(), 2.9, 0.9, -4.7, 1.05);
   scene.add(mesh(parts));
 
   const face = new THREE.Group();
-  face.position.set(0, 2.15, -3.25);
+  face.position.set(0, 2, -3.25);
   const flatBall = (r, x, y, z, color, line) =>
     paint(new THREE.SphereGeometry(r, 28, 18).scale(1, 1, 0.3).translate(x, y, z), color, line);
   const eyes = [
@@ -132,9 +118,10 @@ export function buildWorld(scene) {
       ball(0.14, 0.43, 1.24, 0.03, C.ink, 0),
       paint(new THREE.SphereGeometry(0.17, 14, 10).scale(0.6, 0.55, 1.1).translate(0.31, 0.88, 0), C.ink, 0),
       box(0.06, 0.1, 0.1, 0.4, 0.93, 0.06, C.white),
-      ball(0.06, -0.1, 1.72, 0, C.lime),
-      ball(0.06, -0.15, 1.83, 0, C.lime),
-      ball(0.13, -0.22, 1.97, 0, C.hot),
+      // a knotted bandana
+      paint(new THREE.CylinderGeometry(0.27, 0.34, 0.15, 20).translate(0, 1.52, 0), C.grape, 0.03),
+      box(0.5, 0.09, 0.03, -0.5, 1.5, 0.08, C.grape, 0.03),
+      box(0.42, 0.09, 0.03, -0.45, 1.38, -0.06, C.grape, 0.03),
     ]),
   );
   const limb = (x, y, z, r, h, color, foot) => {
@@ -154,7 +141,7 @@ export function buildWorld(scene) {
   const legs = [limb(0, 0.68, 0.17, 0.055, 0.56, C.aqua, true), limb(0, 0.68, -0.17, 0.055, 0.56, C.aqua, true)];
   const arms = [limb(0, 1.1, 0.38, 0.05, 0.46, C.aqua), limb(0, 1.1, -0.38, 0.05, 0.46, C.aqua)];
   runner.add(body);
-  runner.position.set(-1.45, 3.42, -4);
+  runner.position.set(-1.1, 3.17, -4);
   runner.scale.setScalar(0.85);
   scene.add(runner);
 

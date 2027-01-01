@@ -1,7 +1,7 @@
 /* Smaller screens and reduced motion. Loaded last, so it wins */
 @media (max-width: 1100px) {
   .name {
-    font-size: min(15.6vw, 118px);
+    font-size: min(14.6vw, 112px);
   }
   .hero {
     height: auto;
@@ -16,12 +16,13 @@
     bottom: 0;
     height: 520px;
   }
-  .rays,
+  .lines,
   .flat {
     left: 50%;
   }
-  .rays {
-    top: 68%;
+  .lines {
+    top: auto;
+    bottom: -1040px;
   }
   .flat {
     top: auto;
@@ -38,11 +39,12 @@
   .intro {
     margin-top: 14px;
   }
-  .intro p {
-    margin: 8px 0 16px;
-  }
   .intro .role {
-    margin-top: 26px;
+    margin-top: 22px;
+  }
+  .bubble {
+    max-width: 560px;
+    margin: 20px 0 18px;
   }
   .play {
     position: static;
@@ -60,6 +62,9 @@
     bottom: 330px;
     font-size: 58px;
   }
+  .work article {
+    row-gap: 44px;
+  }
   .work article,
   .work article:nth-of-type(even),
   .about .wrap {
@@ -72,6 +77,29 @@
   }
 }
 @media (max-width: 700px) {
+  .shot {
+    width: calc(100% - 28px);
+    margin-inline: auto;
+    outline-width: 9px;
+    box-shadow:
+      0 0 0 13px var(--ink),
+      6px 8px 0 13px rgba(31, 13, 46, 0.22);
+  }
+  .shot.player {
+    width: min(100% - 28px, 320px);
+  }
+  .shot::before,
+  .shot::after {
+    width: 74px;
+    height: 24px;
+    top: -24px;
+  }
+  .shot::before {
+    left: -32px;
+  }
+  .shot::after {
+    right: -32px;
+  }
   .hud {
     gap: 6px;
   }

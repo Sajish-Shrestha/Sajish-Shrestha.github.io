@@ -1,17 +1,28 @@
 /* Game list: videos, posters and descriptions */
+.work {
+  background:
+    linear-gradient(var(--paper) 40%, transparent),
+    radial-gradient(#ffd9a0 22%, transparent 24%) 0 0/16px 16px var(--paper);
+}
 .work article {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 72px);
   align-items: center;
-  margin-top: clamp(44px, 6vw, 84px);
+  margin-top: clamp(72px, 8vw, 116px);
 }
 .work article p {
   margin: 14px 0 0;
 }
-.work .meta {
+.work p.meta {
+  width: fit-content;
   font-weight: 800;
-  margin-top: 8px;
+  margin-top: 12px;
+  padding: 4px 18px 5px 12px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 15px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
 }
 .work article:nth-of-type(even) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
@@ -45,10 +56,10 @@
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  background: var(--lime);
+  background: var(--sun);
   border: 4px solid var(--ink);
-  border-radius: 46% 54% 50% 50%/60% 55% 45% 40%;
-  box-shadow: 0 6px 0 var(--ink);
+  border-radius: 5px 16px 5px 16px;
+  box-shadow: 5px 6px 0 var(--ink);
   padding: 12px 28px;
   font-weight: 800;
   font-size: 20px;
@@ -60,7 +71,7 @@
   border-block: 11px solid transparent;
 }
 .video:hover .watch {
-  background: var(--sun);
+  background: var(--lime);
 }
 .shot.player {
   aspect-ratio: 9/16;
@@ -88,12 +99,15 @@
   margin: 0;
   position: relative;
   rotate: -1.6deg;
-  border: 6px solid var(--ink);
-  border-radius: 46px 30px 52px 28px/34px 48px 30px 50px;
-  overflow: hidden;
+  /* a printed photo, taped to the page */
+  border: 5px solid var(--ink);
+  outline: 14px solid var(--white);
+  outline-offset: -1px;
   aspect-ratio: 16/9;
   background: var(--sun);
-  box-shadow: 0 12px 0 var(--ink);
+  box-shadow:
+    0 0 0 18px var(--ink),
+    12px 14px 0 18px rgba(31, 13, 46, 0.22);
 }
 .work article:hover .shot:not(.film, .player) {
   animation: jelly 0.55s;
@@ -102,8 +116,27 @@
   background: var(--ink);
 }
 .film:focus-within {
-  outline: 4px solid var(--ink);
-  outline-offset: 6px;
+  outline-color: var(--sun);
+}
+.shot::before,
+.shot::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -32px;
+  width: 104px;
+  height: 32px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #ffb52e 0 10px, #ffd777 10px 20px);
+  opacity: 0.92;
+}
+.shot::before {
+  left: -44px;
+  rotate: -38deg;
+}
+.shot::after {
+  right: -44px;
+  rotate: 38deg;
 }
 @keyframes jelly {
   30% {

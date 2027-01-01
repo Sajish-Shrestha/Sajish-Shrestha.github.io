@@ -4,23 +4,37 @@
   height: min(100svh, 900px);
   min-height: 790px;
   overflow: hidden;
-  background: var(--sun);
+  background: radial-gradient(#7fcac0 18%, transparent 20%) 0 0/14px 14px var(--aqua);
   border-bottom: 6px solid var(--ink);
 }
-.rays {
+/* speed lines that flash on big hits */
+.lines {
   position: absolute;
   left: 71%;
-  top: 45%;
+  top: 55%;
   width: 2600px;
   aspect-ratio: 1;
   translate: -50% -50%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#ffc400 0 9deg, transparent 9deg 18deg);
-  animation: turn 120s linear infinite;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-conic-gradient(
+    #fff 0 1.2deg,
+    transparent 1.6deg 4deg,
+    #fff 4.3deg 4.8deg,
+    transparent 5.2deg 9deg
+  );
+  mask: radial-gradient(circle, transparent 300px, #000 560px);
 }
-@keyframes turn {
-  to {
-    rotate: 360deg;
+.lines.go {
+  animation: lines 0.4s steps(4);
+}
+@keyframes lines {
+  0%,
+  70% {
+    opacity: 0.95;
+  }
+  35% {
+    rotate: 3deg;
   }
 }
 .hero canvas {
@@ -67,12 +81,13 @@ header {
 header a {
   display: inline-block;
   font-weight: 800;
-  font-size: 19px;
+  font-size: 18px;
   text-decoration: none;
   padding: 8px 14px;
-  border-radius: 40% 60% 55% 45%/60% 50%;
+  border-radius: 4px;
 }
-header a:hover {
+header a:hover,
+header a:focus-visible {
   background: var(--ink);
   color: var(--sun);
   rotate: -4deg;
@@ -83,9 +98,9 @@ header a:hover {
 }
 /* The name: chunky letters, each one tilted a little on its own */
 .name {
-  font-family: 'Titan One', 'Baloo 2', system-ui, sans-serif;
-  font-size: clamp(78px, 7.3vw, 108px);
-  line-height: 0.98;
+  font-family: 'Potta One', 'M PLUS Rounded 1c', system-ui, sans-serif;
+  font-size: clamp(74px, 6.9vw, 104px);
+  line-height: 1.02;
   white-space: nowrap;
   rotate: -3deg;
   transform-origin: left;
@@ -101,7 +116,8 @@ header a:hover {
 .name .last {
   display: block;
   width: max-content;
-  filter: drop-shadow(0 0.06em 0 var(--ink));
+  filter: drop-shadow(0 0.055em 0 var(--ink)) drop-shadow(0.03em 0 0 #fff) drop-shadow(-0.03em 0 0 #fff)
+    drop-shadow(0 0.03em 0 #fff) drop-shadow(0 -0.03em 0 #fff);
 }
 .name .first {
   color: var(--pink);
@@ -109,7 +125,7 @@ header a:hover {
   z-index: 1;
 }
 .name .last {
-  color: var(--white);
+  color: var(--sun);
   margin-left: 0.06em;
 }
 .name i {
@@ -152,19 +168,50 @@ header a:hover {
   border-radius: 50%;
   background: var(--ink);
 }
-.intro p {
-  font-size: clamp(17px, 1.4vw, 20px);
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 10px 0 22px;
-  max-width: 36ch;
-}
+/* the job title as a manga caption, the bio as a speech bubble */
 .intro .role {
-  font-size: clamp(20px, 1.8vw, 25px);
+  width: fit-content;
+  max-width: 30ch;
+  margin: 26px 0 0;
+  padding: 9px 20px 10px 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: clamp(17px, 1.45vw, 21px);
   font-weight: 800;
-  line-height: 1.2;
-  margin: 34px 0 0;
-  max-width: 28ch;
+  line-height: 1.35;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.bubble {
+  position: relative;
+  max-width: 440px;
+  margin: 22px 0;
+  padding: 16px 24px 18px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  border-radius: 48px 40px 52px 38px/42px 50px 40px 48px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: 62px;
+  top: -22px;
+  width: 30px;
+  height: 24px;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat;
+  clip-path: polygon(70% 0, 100% 100%, 0 100%);
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 68px;
+  top: -12px;
+  width: 19px;
+  height: 16px;
+  background: var(--white);
+  clip-path: polygon(70% 0, 100% 100%, 0 100%);
 }
 .btn {
   display: inline-flex;
@@ -172,16 +219,16 @@ header a:hover {
   min-height: 54px;
   padding: 4px 28px;
   border: 4px solid var(--ink);
-  border-radius: 46% 54% 50% 50%/60% 55% 45% 40%;
-  background: var(--lime);
+  border-radius: 5px 16px 5px 16px;
+  background: var(--sun);
   color: var(--ink);
   font:
-    800 20px/1.2 'Baloo 2',
+    800 18px/1.2 'M PLUS Rounded 1c',
     system-ui,
     sans-serif;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
   transition:
     transform 0.12s,
     box-shadow 0.12s;
@@ -218,14 +265,14 @@ header a:hover {
   background: var(--white);
   color: var(--ink);
   border: 4px solid var(--ink);
-  border-radius: 18px 26px 16px 24px;
+  border-radius: 4px 12px 4px 12px;
   padding: 0 14px;
   min-height: 48px;
   display: flex;
   align-items: center;
   gap: 8px;
   font:
-    800 21px/1 'Baloo 2',
+    800 21px/1 'M PLUS Rounded 1c',
     system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
@@ -261,8 +308,8 @@ header a:hover {
   translate: -50% -50%;
   pointer-events: none;
   font:
-    400 40px/1 Modak,
-    'Baloo 2',
+    400 40px/1 'Potta One',
+    'M PLUS Rounded 1c',
     sans-serif;
   color: var(--white);
   -webkit-text-stroke: 8px var(--ink);
@@ -311,10 +358,11 @@ header a:hover {
 .play .tip {
   background: var(--white);
   border: 4px solid var(--ink);
-  border-radius: 20px 26px 18px 24px;
+  border-radius: 20px;
   padding: 6px 14px;
-  font-size: 16px;
-  line-height: 1.2;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
   margin: 0;
   max-width: 32ch;
 }
@@ -332,10 +380,10 @@ header a:hover {
   max-width: min(92vw, 560px);
   text-align: center;
   font:
-    400 clamp(46px, 5.4vw, 84px)/0.95 Modak,
-    'Baloo 2',
+    400 clamp(46px, 5.4vw, 84px)/0.95 'Potta One',
+    'M PLUS Rounded 1c',
     sans-serif;
-  color: var(--lime);
+  color: var(--sun);
   -webkit-text-stroke: 10px var(--ink);
   paint-order: stroke fill;
   rotate: -4deg;

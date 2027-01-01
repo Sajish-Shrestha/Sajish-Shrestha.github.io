@@ -1,64 +1,108 @@
 /* About, skills, contact and footer */
-.drip {
+.cut {
   position: absolute;
   left: 0;
   top: -2px;
-  width: max(100%, 900px);
-  height: clamp(94px, 10.4vw, 190px);
+  width: 100%;
+  height: clamp(50px, 8vw, 130px);
   overflow: hidden;
 }
-.drip path {
+.cut path {
   stroke: var(--ink);
   stroke-width: 6;
   vector-effect: non-scaling-stroke;
 }
 .about {
-  background: var(--grape);
-  color: var(--white);
+  background:
+    radial-gradient(circle at 50% 46%, var(--dusk) 30%, transparent 72%),
+    repeating-conic-gradient(at 50% 46%, #ffa04f 0 3deg, transparent 3deg 8deg) var(--dusk);
   padding-top: clamp(130px, 15vw, 210px);
-}
-.about :focus-visible {
-  outline-color: var(--white);
 }
 .about .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(44px, 6vw, 96px);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+/* manga panels */
+.about .wrap > div {
+  background: var(--white);
+  border: 5px solid var(--ink);
+  box-shadow: 10px 12px 0 var(--ink);
+  padding: clamp(22px, 3vw, 44px);
+  rotate: -0.6deg;
+}
+.about .wrap > div + div {
+  rotate: 0.8deg;
+  background: radial-gradient(#ffe0b0 22%, transparent 24%) 0 0/14px 14px var(--white);
+}
+.about h2 {
+  font-size: clamp(38px, 4.6vw, 62px);
 }
 .about p {
   margin-top: 20px;
-  font-size: 20px;
+  font-size: 18px;
 }
 .about ul {
   list-style: none;
-  margin: 22px 0 0;
+  margin: 36px 0 12px;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 14px;
+  gap: 34px 26px;
 }
+/* skills are written on rolled paper */
 .about li {
+  position: relative;
+  margin-inline: 12px;
   border: 4px solid var(--ink);
-  background: var(--lime);
-  color: var(--ink);
-  font-weight: 800;
-  font-size: clamp(26px, 2.8vw, 38px);
-  padding: 10px 34px;
-  border-radius: 40% 60% 48% 52%/62% 48% 52% 38%;
+  background: var(--paper);
+  font:
+    400 clamp(24px, 2.5vw, 34px)/1.2 'Potta One',
+    sans-serif;
+  padding: 12px 26px;
   rotate: -2deg;
 }
+.about li::before,
+.about li::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: -16px;
+  width: 20px;
+  border: 4px solid var(--ink);
+  border-radius: 9px;
+  background: var(--roll, var(--pink));
+}
+.about li::after {
+  left: auto;
+  right: -16px;
+}
 .about li:nth-child(3n + 2) {
-  background: var(--pink);
-  rotate: 2.5deg;
+  --roll: var(--aqua);
+  rotate: 2deg;
 }
 .about li:nth-child(3n) {
-  background: var(--sun);
+  --roll: var(--lime);
   rotate: -1deg;
 }
 .contact {
-  background: var(--pink);
+  color: var(--white);
+  background:
+    radial-gradient(circle at 84% 34%, #fff6cf 0 5.2vw, #fff6cf33 5.3vw 7vw, transparent 7.1vw),
+    radial-gradient(#ffffff80 1.5px, transparent 2px) 0 0/130px 110px,
+    radial-gradient(#ffd24a80 1.5px, transparent 2px) 50px 40px/170px 150px,
+    linear-gradient(var(--night), #6a4aa8);
   padding-top: clamp(130px, 15vw, 210px);
   padding-bottom: 0;
+}
+.contact :focus-visible {
+  outline-color: var(--white);
+}
+.contact .jp {
+  background: var(--sun);
+  color: var(--ink);
 }
 .contact p {
   margin: 16px 0 20px;
@@ -68,8 +112,8 @@
 .mail {
   text-decoration-thickness: 4px;
   font:
-    400 clamp(22px, 5.6vw, 76px)/1.05 Modak,
-    'Baloo 2',
+    400 clamp(19px, 4.5vw, 62px)/1.15 'Potta One',
+    'M PLUS Rounded 1c',
     sans-serif;
   overflow-wrap: anywhere;
 }
@@ -84,7 +128,8 @@
   font-size: 24px;
 }
 .peek {
-  width: min(760px, 100%);
+  overflow: visible;
+  width: min(860px, 100%);
   margin: clamp(30px, 5vw, 60px) auto 0;
 }
 footer {

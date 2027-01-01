@@ -1,14 +1,16 @@
 // Bug Bash, the 3D mini game: rules, score, input and the frame loop.
 // The page is complete without it: if WebGL is missing, the flat picture stays.
 import * as THREE from 'three';
-import { ROUND, EVERY, STAY, BOSS_AT, BOSS_AGAIN, KINDS, RANKS } from './settings.js';
+import { BROTH, ROUND, EVERY, STAY, BOSS_AT, BOSS_AGAIN, KINDS, RANKS } from './settings.js';
 import { buildWorld } from './world.js';
+import { buildRoom } from './room.js';
 import { buildHoles, wear } from './bugs.js';
 import { buildHammer } from './hammer.js';
 import { buildGoo } from './goo.js';
 import { beep, unlockSound, soundOn, toggleSound } from './sound.js';
 
 const hero = document.querySelector('.hero');
+const speedLines = hero.querySelector('.lines');
 const canvas = hero.querySelector('canvas');
 const [playUi, hud, scoreText, timeText, comboText, soundButton, playButton, tip, shoutText] = [
   '.play',
@@ -45,6 +47,7 @@ function start() {
   scene.add(sun);
 
   const { spots, eyes, mouth, runner, body, legs, arms } = buildWorld(scene);
+  const moveRoom = buildRoom(scene);
   const holes = buildHoles(scene, spots);
   const hammer = buildHammer(scene);
   const { gooColors, splat, moveGoo } = buildGoo(scene);
@@ -89,6 +92,7 @@ function start() {
     shoutText.textContent = text;
     shoutLeft = seconds;
     replay(shoutText, 'pop');
+    if (/Smash|Boss|Combo x|Big/.test(text)) replay(speedLines, 'go');
   };
   const showSound = () => {
     soundButton.textContent = soundOn() ? 'Sound on' : 'Sound off';
@@ -367,7 +371,7 @@ function start() {
       }
       const e = h.rise >= 1 ? 1 : 1 + 2.2 * (h.rise - 1) ** 3 + 1.2 * (h.rise - 1) ** 2; // overshoots a little
       const flat = h.state === 'hit' ? Math.max(0.16, 1 - h.t * 14) : 1 - h.jolt * 0.35 + Math.sin(h.t * 9) * 0.03;
-      h.node.position.y = -1.3 * size * (1 - e);
+      h.node.position.y = BROTH - 1.3 * size * (1 - e);
       h.node.scale.set(size * (1 + (1 - flat) * 0.6), size * flat, size * (1 + (1 - flat) * 0.6));
       h.node.rotation.set(-0.38 * flat, 0, h.state === 'up' ? Math.sin(h.t * 7) * 0.09 : 0);
     }
@@ -381,6 +385,7 @@ function start() {
   }
 
   function pose(dt) {
+    moveRoom(clock);
     // hammer: down fast, back up slowly
     const k = aim.swing,
       down = k < 0.12 ? k / 0.12 : Math.max(0, 1 - (k - 0.25) / 0.75);
@@ -406,7 +411,7 @@ function start() {
     arms[0].rotation.z = 2.4 + beat * 0.6;
     arms[1].rotation.z = 2.4 - beat * 0.6;
     body.rotation.set(0, -0.9, beat * 0.12);
-    runner.position.y = 3.42 + Math.abs(beat) * 0.12;
+    runner.position.y = 3.17 + Math.abs(beat) * 0.12;
   }
 
   // --- Loop, resize, visibility

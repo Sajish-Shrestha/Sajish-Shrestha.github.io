@@ -15,7 +15,8 @@ A plain HTML, CSS and JavaScript website with a playable 3D mini game, Bug Bash.
 | `js/page.js` | Eyes that follow the pointer, video behaviour |
 | `js/game/settings.js` | Bug Bash numbers: round length, speed, points, ranks |
 | `js/game/main.js` | Bug Bash rules, score, input and frame loop |
-| `js/game/world.js`, `bugs.js`, `hammer.js`, `goo.js` | The 3D models and splats |
+| `js/game/room.js` | The messy bedroom: floor, window and everything lying around |
+| `js/game/world.js`, `bugs.js`, `hammer.js`, `goo.js` | The ramen table, television, bugs, mallet and splats |
 | `js/game/shapes.js`, `sound.js` | Toon shading helpers and beeps |
 | `media/` | Trailers and their poster images |
 
