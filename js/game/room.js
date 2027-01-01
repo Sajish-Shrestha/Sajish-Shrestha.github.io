@@ -326,14 +326,7 @@ const futon = () => {
     p.setX(i, x + Math.sin(z * 2.2) * 0.2);
   }
   blanket.computeVertexNormals();
-  return [
-    box(3.3, 0.35, 5.2, 0, 0.18, 0, C.white),
-    paint(
-      new THREE.SphereGeometry(0.7, 18, 12).scale(1.45, 0.42, 0.8).rotateY(0.25).translate(0.1, 0.6, -1.9),
-      C.cream,
-    ),
-    place([paint(blanket, C.navy)], 0.25, 0.55, 0.75, 1, 0.12)[0],
-  ];
+  return [box(3.3, 0.35, 5.2, 0, 0.18, 0, C.white), place([paint(blanket, C.navy)], 0.25, 0.55, 0.75, 1, 0.12)[0]];
 };
 
 export function buildRoom(scene) {
@@ -475,7 +468,12 @@ export function buildRoom(scene) {
   // the telephone corner
   const stand = -10.3;
   ground(
-    [box(1.7, 1.5, 1.3, 0, 0.75, 0, C.wood), box(1.4, 0.5, 0.08, 0, 1, 0.66, C.bark), ball(0.07, 0, 1, 0.74, C.sun)],
+    [
+      box(1.7, 0.72, 1.3, 0, 0.36, 0, C.wood), // the gap above holds the drawer, see props.js
+      box(1.7, 0.2, 1.3, 0, 1.4, 0, C.wood),
+      box(1.5, 0.7, 0.1, 0, 1, -0.6, C.ink, 0),
+      ...[-0.78, 0.78].map((x) => box(0.14, 1.4, 1.3, x, 0.75, 0, C.wood)),
+    ],
     stand,
     -5.1,
   );
@@ -555,15 +553,9 @@ export function buildRoom(scene) {
       ...[C.pink, C.aqua, C.lime, C.hot, C.grape].flatMap((c, i) =>
         place(scroll(c), i < 3 ? -0.75 + i * 0.75 : -0.4 + (i - 3) * 0.75, i < 3 ? 2.98 : 3.3, 0.1, 1, Math.PI / 2),
       ),
-      ...Array.from(
-        { length: 6 },
-        (_, i) =>
-          place(
-            [box(0.28, 0.95, 0.8, 0, 0.5, 0, [C.navy, C.hot, C.white, C.teal, C.grape, C.red][i])],
-            -1.45 + i * 0.3,
-            1.58,
-            0.05,
-          )[0],
+      // the gap is for the skills book, see props.js
+      ...[C.navy, C.hot, C.white, null, C.grape, C.red].flatMap((color, i) =>
+        color === null ? [] : place([box(0.28, 0.95, 0.8, 0, 0.5, 0, color)], -1.45 + i * 0.3, 1.58, 0.05),
       ),
       ...place(duck(), 1, 1.58, 0.15, 1, -0.7),
       ...place(gamepad(), -0.85, 0.18, 0.15, 1.1, 0.2),

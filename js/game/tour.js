@@ -80,7 +80,7 @@ const ZONES = [
   ['contact', [-10.3, -0.5, -5.1, 1.9, 3, 1.6]],
 ];
 
-export function buildTour({ camera, canvas, fridge, reduced, onMove }) {
+export function buildTour({ camera, canvas, fridge, props, reduced, onMove }) {
   const root = document.documentElement,
     main = document.querySelector('main'),
     bar = document.querySelector('.walk'),
@@ -153,6 +153,21 @@ export function buildTour({ camera, canvas, fridge, reduced, onMove }) {
     camera.setViewOffset(w, h, -now.shift.x * w, -now.shift.y * h, w, h);
     camera.updateMatrixWorld();
   };
+  // stand at the end of the walk for a moment, to see where the book, letter or card has to go
+  const panels = {
+    skills: document.querySelector('#skills'),
+    about: document.querySelector('#about'),
+    contact: document.querySelector('.contact > .wrap'),
+  };
+  const layOut = () => {
+    if (!panels[spot]) return;
+    const keep = { ...now };
+    Object.assign(now, to);
+    apply();
+    props.aim(spot, panels[spot], canvas.clientWidth, canvas.clientHeight);
+    Object.assign(now, keep);
+    apply();
+  };
   const v = new THREE.Vector3();
   const hang = () => {
     for (const { el, at, on } of labels) {
@@ -199,6 +214,8 @@ export function buildTour({ camera, canvas, fridge, reduced, onMove }) {
     aimAt(spot, to);
     travel = instant || reduced.matches ? 1 : 0;
     root.classList.toggle('arrived', travel === 1);
+    root.classList.remove('open');
+    layOut();
     if (travel === 1) Object.assign(now, { eye: to.eye.clone(), look: to.look.clone(), shift: to.shift.clone() });
     scrollTo(0, 0);
     main.scrollTop = 0;
@@ -266,6 +283,7 @@ export function buildTour({ camera, canvas, fridge, reduced, onMove }) {
         now.look.copy(to.look);
         now.shift.copy(to.shift);
       }
+      layOut();
       apply();
       hang();
     },
@@ -284,6 +302,7 @@ export function buildTour({ camera, canvas, fridge, reduced, onMove }) {
       night = first || reduced.matches ? dark : THREE.MathUtils.damp(night, dark, 4, dt);
       const wide = spot === 'work' || spot === 'cup' ? 1 : hovered === 'work' ? 0.22 : 0;
       fridge.move(dt, clock, wide, game?.id, hovered, first || reduced.matches);
+      root.classList.toggle('open', props.move(dt, spot, travel > 0.6, first || reduced.matches));
       first = false;
       apply();
       hang();

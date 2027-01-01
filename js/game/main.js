@@ -5,6 +5,7 @@ import { BROTH, ROUND, EVERY, STAY, BOSS_AT, BOSS_AGAIN, KINDS, RANKS } from './
 import { buildWorld } from './world.js';
 import { buildRoom } from './room.js';
 import { buildFridge } from './fridge.js';
+import { buildProps } from './props.js';
 import { buildTour } from './tour.js';
 import { buildHoles, wear } from './bugs.js';
 import { buildHammer } from './hammer.js';
@@ -60,6 +61,7 @@ function start() {
     camera,
     canvas,
     fridge,
+    props: buildProps(scene, camera),
     reduced,
     onMove: (spot) => {
       if (spot === 'bugbash') return;
@@ -470,6 +472,7 @@ function start() {
     render();
   };
   new ResizeObserver(resize).observe(canvas);
+  document.fonts?.ready.then(resize);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     updateLoop();

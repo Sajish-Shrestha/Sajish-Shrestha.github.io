@@ -17,6 +17,7 @@ A plain HTML, CSS and JavaScript website with a playable 3D mini game, Bug Bash.
 | `js/game/main.js` | Bug Bash rules, score, input and frame loop |
 | `css/room.css` | The walk-around layout: signs, panels and trailers on cups |
 | `js/game/tour.js` | Camera spots and moving between them |
+| `js/game/props.js` | The skills book, the contact letter and the ID card |
 | `js/game/fridge.js` | The fridge and one ramen cup per game |
 | `js/game/room.js` | The messy bedroom: floor, window and everything lying around |
 | `js/game/world.js`, `bugs.js`, `hammer.js`, `goo.js` | The ramen table, television, bugs, mallet and splats |
