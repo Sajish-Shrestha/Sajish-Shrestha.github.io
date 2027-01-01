@@ -1,0 +1,420 @@
+/* The walk-around room. Only used when the 3D works (html gets the class "room"); without it the page scrolls normally. */
+.walk[hidden],
+html:not(.room) .walk,
+html:not(.room) .in-room {
+  display: none;
+}
+.room,
+.room body {
+  height: 100%;
+  overflow: hidden;
+}
+.room .hero {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  transition: background-color 0.8s;
+}
+.room[data-spot='contact'] .hero {
+  background-color: #2f3a7c;
+  background-image: none;
+}
+.room .hero canvas {
+  inset: 0;
+  height: 100%;
+}
+.room .hero .wrap {
+  height: 100%;
+}
+.room main,
+.room main section {
+  position: static;
+  padding: 0;
+  background: none;
+  overflow: visible;
+}
+.room :is(footer, .cut, .peek, .sub, .rays) {
+  display: none;
+}
+.room header {
+  position: relative;
+  z-index: 3;
+}
+.room header a {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  padding: 5px 14px 6px;
+  font-size: 16px;
+}
+.room header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.room header a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--ink);
+  color: var(--sun);
+  rotate: none;
+}
+
+/* wide view */
+.room .intro {
+  position: absolute;
+  top: 0;
+  margin-top: clamp(14px, 3.4vh, 34px);
+  max-width: 420px;
+  transition: opacity 0.25s;
+}
+.room .name {
+  font-size: clamp(54px, min(5.3vw, 10vh), 88px);
+}
+.room .intro .role {
+  margin-top: 14px;
+  font-size: 16px;
+}
+.room .bubble {
+  margin: 20px 0 0;
+  padding: 11px 20px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 350px;
+}
+.room .intro .btn {
+  display: none;
+}
+.room:not([data-spot='home']) .intro,
+.room:not([data-spot='bugbash']) :is(.play, .shout) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* signs on things */
+.signs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sign {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 7px 16px 8px;
+  white-space: nowrap;
+  background: var(--sun);
+  border: 4px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+  rotate: -2deg;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    scale 0.15s;
+}
+.sign.show {
+  opacity: 1;
+  visibility: visible;
+}
+.sign.off {
+  visibility: hidden;
+}
+.sign:is(:hover, :focus-visible) {
+  scale: 1.1;
+  background: var(--white);
+}
+.sign.small {
+  translate: -50% 0;
+  padding: 3px 9px 4px;
+  border-width: 3px;
+  font-size: 14px;
+  background: var(--white);
+  rotate: none;
+}
+.sign.small:is(:hover, :focus-visible) {
+  background: var(--sun);
+}
+.sign[data-kind]::before {
+  content: attr(data-kind) ': ';
+}
+
+/* panels */
+.room :is(.work .wrap > *, .about .wrap > div, .contact) {
+  display: none;
+}
+.room main :is(h2, h3):focus {
+  outline: 0;
+}
+.room .work .wrap,
+.room .about .wrap {
+  display: block;
+  width: auto;
+}
+.room[data-spot='work'] .work :is(h2:not(.sub), .more) {
+  display: block;
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+}
+.room[data-spot='work'] .work h2 {
+  left: max(20px, 5vw);
+  top: 92px;
+  padding: 10px 22px 12px;
+  background: var(--white);
+  border: 5px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
+  rotate: -2deg;
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+.room[data-spot='work'] .work .more {
+  right: max(20px, 5vw);
+  bottom: 30px;
+  padding: 8px 16px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  font-size: 15px;
+}
+.room .work article.on {
+  display: block;
+}
+.room .work article.on > *,
+.room[data-spot='about'] #about,
+.room[data-spot='skills'] #skills,
+.room[data-spot='contact'] .contact > .wrap {
+  position: fixed;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.room.arrived main :is(article.on > *, #about, #skills, .contact > .wrap) {
+  opacity: 1;
+}
+.room[data-spot='about'] #about,
+.room[data-spot='skills'] #skills,
+.room[data-spot='contact'] main .contact {
+  display: block;
+}
+/* the trailer stands on the rim of the cup, --rim is how far down the screen that is */
+.room .work article.on > .shot {
+  left: 33%;
+  bottom: calc(100% - var(--rim) + 16px);
+  translate: -50% 0;
+  rotate: -1deg;
+  margin: 0;
+  width: min(48vw, 820px, (72svh - 130px) * 16 / 9);
+}
+.room .work article.on.tall > .shot {
+  width: min(48vw, (72svh - 130px) * 9 / 16);
+}
+.room .work article.on > div:not(.shot),
+.room[data-spot='about'] #about,
+.room[data-spot='skills'] #skills,
+.room[data-spot='contact'] .contact > .wrap {
+  left: 62%;
+  right: max(20px, 4vw);
+  top: 52%;
+  width: auto;
+  max-height: calc(100svh - 190px);
+  margin: 0;
+  translate: 0 -50%;
+  rotate: none;
+  overflow: auto;
+  padding: clamp(18px, 2.2vw, 34px);
+  background: var(--white);
+  border: 5px solid var(--ink);
+  box-shadow: 8px 10px 0 var(--ink);
+}
+.room .work article.on > div p:not(.meta) {
+  font-size: 16px;
+}
+.room[data-spot='about'] #about {
+  left: 50%;
+}
+.room[data-spot='skills'] #skills {
+  left: max(20px, 7vw);
+  right: 54%;
+}
+.room[data-spot='contact'] .contact > .wrap {
+  left: 46%;
+  color: var(--white);
+  background: var(--night);
+}
+.room .contact h2 {
+  font-size: clamp(34px, 4.4vw, 60px);
+}
+.room .mail {
+  font-size: clamp(17px, 2.75vw, 40px);
+}
+.room .contact ul {
+  font-size: 20px;
+}
+
+/* moving on */
+.walk {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: flex;
+  gap: 10px;
+}
+.walk a {
+  padding: 9px 18px 10px;
+  white-space: nowrap;
+  background: var(--sun);
+  border: 4px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.walk a:hover {
+  background: var(--white);
+}
+.walk a[hidden] {
+  display: none;
+}
+.room .play {
+  position: absolute;
+  left: 0;
+  bottom: 24px;
+  margin: 0;
+}
+.room .shout {
+  left: 50%;
+  top: 13%;
+  bottom: auto;
+}
+.room .lines {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  /* keep the buttons off the cup and the score */
+  .room[data-spot='cup'] .walk {
+    left: 79%;
+  }
+  .room[data-spot='bugbash'] .walk {
+    left: auto;
+    right: max(20px, 5vw);
+    translate: none;
+  }
+}
+
+/* upright phones and tablets: picture on top, words below */
+@media (max-aspect-ratio: 1/1) {
+  .room header {
+    padding-top: 10px;
+  }
+  .room header nav {
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .room header a {
+    padding: 5px 8px 6px;
+    font-size: clamp(11.5px, 3.3vw, 17px);
+    border-width: 2px;
+    white-space: nowrap;
+  }
+  .room .intro {
+    top: 48px;
+    max-width: none;
+    margin-top: 16px;
+  }
+  .room .name {
+    font-size: min(13.4vw, 9svh);
+  }
+  .room .bubble {
+    max-width: 560px;
+  }
+  .sign {
+    font-size: 14px;
+    padding: 5px 10px 6px;
+    border-width: 3px;
+  }
+  .sign.small {
+    font-size: 11.5px;
+    padding: 2px 5px 3px;
+    border-width: 2px;
+  }
+  .room[data-spot='work'] .work h2 {
+    top: 56px;
+    left: 12px;
+    padding: 4px 12px 6px;
+    border-width: 3px;
+    font-size: 20px;
+  }
+  .room[data-spot='work'] .work .more {
+    right: 50%;
+    translate: 50% 0;
+    bottom: 76px;
+    width: max-content;
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+  .room .work article.on > .shot {
+    left: 50%;
+    width: min(100vw - 64px, (36svh - 90px) * 16 / 9);
+  }
+  .room .work article.on.tall > .shot {
+    width: calc((48svh - 100px) * 9 / 16);
+  }
+  .room .work article.on > div:not(.shot),
+  .room[data-spot='about'] #about,
+  .room[data-spot='skills'] #skills,
+  .room[data-spot='contact'] .contact > .wrap {
+    left: 16px;
+    right: 20px;
+    top: auto;
+    bottom: 80px;
+    translate: none;
+    max-height: calc(48svh - 80px);
+    padding: 16px 18px;
+    border-width: 4px;
+    box-shadow: 5px 6px 0 var(--ink);
+  }
+  .room .work article.on.tall > div:not(.shot) {
+    max-height: calc(34svh - 80px);
+  }
+  .room .walk {
+    bottom: 16px;
+    gap: 7px;
+  }
+  .walk a {
+    padding: 8px 12px 9px;
+    font-size: 14px;
+    border-width: 3px;
+  }
+  .room .play {
+    left: 0;
+    right: 0;
+    bottom: 76px;
+    justify-content: center;
+  }
+  .room .playing .play {
+    top: 58px;
+    bottom: auto;
+  }
+  .room .shout {
+    top: 17%;
+  }
+}
+/* phones on their side */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .room .bubble {
+    display: none;
+  }
+  .room .walk {
+    bottom: 8px;
+  }
+}

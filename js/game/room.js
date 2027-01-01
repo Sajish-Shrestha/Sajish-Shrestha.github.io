@@ -43,16 +43,6 @@ const tatami = () =>
         if (k === 0) mat(x * s, y * s, s * 2, s, '#e3cf7f');
         if (k === 2) mat(x * s, y * s, s, s * 2, '#d9c470');
       }
-    // afternoon light from the window
-    g.fillStyle = 'rgba(255,244,190,.5)';
-    for (const x of [0.46, 0.57, 0.74, 0.85]) {
-      g.beginPath();
-      g.moveTo(w * x, 0);
-      g.lineTo(w * (x + 0.085), 0);
-      g.lineTo(w * (x - 0.03), h * 0.9);
-      g.lineTo(w * (x - 0.115), h * 0.9);
-      g.fill();
-    }
   });
 const evening = () =>
   picture(1024, 512, (g, w, h) => {
@@ -347,11 +337,14 @@ const futon = () => {
 };
 
 export function buildRoom(scene) {
+  const mats = tatami();
+  mats.wrapS = mats.wrapT = THREE.RepeatWrapping;
+  mats.repeat.set(2, 2);
   const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(44, 22).rotateX(-Math.PI / 2),
-    new THREE.MeshToonMaterial({ map: tatami(), gradientMap: steps }),
+    new THREE.PlaneGeometry(88, 44).rotateX(-Math.PI / 2),
+    new THREE.MeshToonMaterial({ map: mats, gradientMap: steps }),
   );
-  floor.position.set(-5, FLOOR, WALL + 11);
+  floor.position.set(-5, FLOOR, WALL + 22);
   floor.receiveShadow = true;
   scene.add(floor);
 
@@ -362,7 +355,7 @@ export function buildRoom(scene) {
     scene.add(m);
     return m;
   };
-  flat(evening(), 8.6, 4.5, 0.4, 1.45, WALL + 0.02);
+  const view = flat(evening(), 8.6, 4.5, 0.4, 1.45, WALL + 0.02);
   flat(
     poster('#ffd24a', (g, w, h) => {
       g.fillStyle = '#f2452f';
@@ -382,8 +375,8 @@ export function buildRoom(scene) {
     }),
     1.15,
     1.64,
-    5.75,
-    2.2,
+    5.95,
+    1.9,
     WALL + 0.03,
     -0.06,
   );
@@ -410,11 +403,11 @@ export function buildRoom(scene) {
         0,
         tilt * (i - 1),
       );
-  add([box(44, 0.35, 0.2, 0, 0, 0, C.bark)], -5, FLOOR + 0.17, WALL + 0.1);
+  add([box(88, 0.35, 0.2, 0, 0, 0, C.bark)], -5, FLOOR + 0.17, WALL + 0.1);
 
   // left of the table, where most of the mess is
   ground(futon(), -13.2, -2.9, 1, 0.1);
-  ground(cat(), -6.9, -3.6, 1.05, 0.15);
+  ground(cat(), -9.7, -1.9, 1.05, 0.3);
   ground(
     shirt(C.pink, [
       cutout(
@@ -433,7 +426,7 @@ export function buildRoom(scene) {
     1.15,
     0.6,
   );
-  ground(books([C.red, C.teal, C.sun, C.grape, C.navy]), -5.2, -4.5, 1.1, 0.3);
+  ground(books([C.red, C.teal, C.sun, C.grape, C.navy]), -4.55, -4.6, 0.95, 0.3);
   ground(cup(C.red), -5.15, 0.55, 1, 0.3);
   ground(cup(C.teal), -5.85, 0.8, 1, 0.3);
   add(cup(C.sun, false), -5.5, FLOOR + 0.69, 0.66, 1, 0.3);
@@ -465,25 +458,220 @@ export function buildRoom(scene) {
   ground(books([C.navy, C.hot, C.cream]), 5.4, -3.3, 1, -0.3);
   ground(sock(C.sun), 4.9, 2.4, 1, 2.6);
   add(sock(C.pink), -2.1, -0.35, -3.15, 1, 0, 0, 2.9);
+  // beside the bed: an open notebook and a pencil, for the About spot
+  ground(
+    [
+      box(1.5, 0.08, 1.05, 0, 0.04, 0, C.red),
+      ...[-0.36, 0.36].map((x) => box(0.68, 0.06, 0.95, x, 0.1, 0, C.white, 0.02)),
+      ...[-0.25, -0.05, 0.15].flatMap((z) => [-0.36, 0.36].map((x) => box(0.46, 0.02, 0.035, x, 0.14, z, C.ink, 0))),
+      ...place([disc(0.05, 1, 0, 0, 0, C.sun, 0.02)], 1.1, 0.07, 0.1, 1, 0.5, Math.PI / 2),
+    ],
+    -11,
+    0.1,
+    1.15,
+    0.35,
+  );
+
+  // the telephone corner
+  const stand = -10.3;
+  ground(
+    [box(1.7, 1.5, 1.3, 0, 0.75, 0, C.wood), box(1.4, 0.5, 0.08, 0, 1, 0.66, C.bark), ball(0.07, 0, 1, 0.74, C.sun)],
+    stand,
+    -5.1,
+  );
+  add(
+    [
+      paint(new THREE.CylinderGeometry(0.42, 0.62, 0.5, 4, 1).rotateY(Math.PI / 4).translate(0, 0.25, 0), C.red),
+      ...place(
+        [
+          disc(0.27, 0.06, 0, 0, 0, C.cream, 0.02),
+          disc(0.1, 0.08, 0, 0, 0, C.red),
+          ...Array.from({ length: 8 }, (_, i) =>
+            disc(0.04, 0.08, Math.cos(i * 0.72) * 0.19, 0, Math.sin(i * 0.72) * 0.19, C.ink),
+          ),
+        ],
+        0,
+        0.28,
+        0.4,
+        1,
+        0,
+        0.95,
+      ),
+      paint(new THREE.CapsuleGeometry(0.11, 0.8, 4, 10).rotateZ(Math.PI / 2).translate(0, 0.68, 0), C.red),
+      ball(0.19, -0.48, 0.6, 0, C.red),
+      ball(0.19, 0.48, 0.6, 0, C.red),
+    ],
+    stand - 0.1,
+    FLOOR + 1.5,
+    -4.95,
+    1.15,
+  );
+  add(
+    [
+      disc(0.2, 0.06, 0, 0.03, 0, C.navy, 0.03),
+      disc(0.04, 0.9, 0, 0.45, 0, C.navy, 0.03),
+      paint(new THREE.CylinderGeometry(0.2, 0.42, 0.45, 18).translate(0, 1, 0), C.sun),
+    ],
+    stand + 0.62,
+    FLOOR + 1.5,
+    -5.35,
+    0.95,
+  );
+  const lamp = new THREE.PointLight(0xffc46b, 0, 9, 1.3);
+  lamp.position.set(stand + 0.5, 0.7, -3.9);
+  scene.add(lamp);
+
+  // the bookshelf with the skill scrolls
+  const sx = 8.6;
+  ground(
+    [
+      box(3.6, 5.6, 0.15, 0, 2.8, -0.55, C.bark),
+      ...[-1.75, 1.75].map((x) => box(0.18, 5.7, 1.2, x, 2.85, 0, C.wood)),
+      ...[0.1, 1.5, 2.9, 4.3, 5.65].map((y) => box(3.6, 0.16, 1.2, 0, y, 0, C.wood)),
+      ...Array.from(
+        { length: 11 },
+        (_, i) =>
+          place(
+            [
+              box(
+                0.24,
+                0.85 + ((i * 7) % 4) * 0.08,
+                0.8,
+                0,
+                0.45,
+                0,
+                [C.red, C.teal, C.sun, C.navy, C.pink, C.cream][i % 6],
+              ),
+            ],
+            -1.5 + i * 0.27,
+            4.38,
+            0.05,
+            1,
+            0,
+            0,
+            i === 10 ? 0.25 : 0,
+          )[0],
+      ),
+      ...[C.pink, C.aqua, C.lime, C.hot, C.grape].flatMap((c, i) =>
+        place(scroll(c), i < 3 ? -0.75 + i * 0.75 : -0.4 + (i - 3) * 0.75, i < 3 ? 2.98 : 3.3, 0.1, 1, Math.PI / 2),
+      ),
+      ...Array.from(
+        { length: 6 },
+        (_, i) =>
+          place(
+            [box(0.28, 0.95, 0.8, 0, 0.5, 0, [C.navy, C.hot, C.white, C.teal, C.grape, C.red][i])],
+            -1.45 + i * 0.3,
+            1.58,
+            0.05,
+          )[0],
+      ),
+      ...place(duck(), 1, 1.58, 0.15, 1, -0.7),
+      ...place(gamepad(), -0.85, 0.18, 0.15, 1.1, 0.2),
+      ...place(can(C.red), 0.6, 0.18, 0.2),
+      ...place(can(C.lime), 1.1, 0.18, 0.1),
+      ...place(plant(), 1, 5.73, 0, 0.75),
+      ...place(books([C.hot, C.teal]), -0.7, 5.73, 0, 1, 0.2),
+    ],
+    sx,
+    -5.2,
+  );
+
+  // high on the wall: a string of paper flags, a clock, and a round lantern
+  const flags = [C.red, C.sun, C.white, C.teal, C.pink];
+  for (let i = 0; i < 17; i++) {
+    const x = -3.6 + i * 0.95,
+      y = 7.1 - Math.sin(((i % 8.5) / 8.5) * Math.PI) * 0.9;
+    add(
+      [
+        cutout(
+          [
+            [-0.3, 0],
+            [0.3, 0],
+            [0, -0.7],
+          ],
+          0.04,
+          flags[i % 5],
+          0.03,
+        ),
+      ],
+      x,
+      y,
+      WALL + 0.15,
+      1,
+      0,
+      0,
+      Math.cos((i / 8.5) * Math.PI) * -0.25,
+    );
+  }
+  add(
+    [
+      disc(0.75, 0.12, 0, 0, 0, C.white, 0.06),
+      ...place([box(0.07, 0.05, 0.45, 0, 0.08, -0.2, C.ink, 0)], 0, 0, 0, 1, 0.9),
+      ...place([box(0.07, 0.05, 0.32, 0, 0.08, -0.14, C.ink, 0)], 0, 0, 0, 1, -0.8),
+    ],
+    5.95,
+    4.4,
+    WALL + 0.12,
+    1,
+    0,
+    Math.PI / 2,
+  );
+  // more mess at the front
+  ground(books([C.teal, C.sun, C.pink]), -3.2, 6.4, 1, 0.5);
+  ground(scroll(C.hot, 1.5), 7.2, 1.4, 1.1, 0.4);
+  ground(shirt(C.sun, []), 8.3, -1.6, 1.1, 0.3);
+  ground(cup(C.teal, false), 6.5, 4.2, 1.1, 0.6);
+  ground(sock(C.aqua), -12.2, 4.3, 1, 1);
+  ground(gamepad(), 3.4, 6.4, 1.1, -0.4);
+  for (const [x, z, r] of [
+    [9.8, 1.2, 0.22],
+    [-7.9, 5.2, 0.24],
+    [1.2, 7, 0.2],
+    [-14.5, 1.6, 0.22],
+    [10.6, 3.6, 0.2],
+  ])
+    add(paperBall(r), x, FLOOR + r * 0.8, z, 1, x, z);
   // practice stars that hit everything but the target
   add(star(1.1), 2.45, 3.05, -3.85, 0.75, 0.5, 0, 0.3);
-  add(star(1.2), -5.3, 2.9, WALL + 0.1, 0.8, 0.5, 0, 0.5);
+  add(star(1.2), -9.2, 4.6, WALL + 0.1, 0.9, 0.5, 0, 0.5);
   add(star(1.2), 6.5, 3.2, WALL + 0.1, 0.8, 0.4, 0, 0.1);
   scene.add(mesh(parts));
 
+  // afternoon light on the floor
+  const beam = new THREE.Shape();
+  for (const x of [-3.6, -1.1, 1.2, 3.6]) {
+    beam
+      .moveTo(x - 0.95, 0)
+      .lineTo(x + 0.95, 0)
+      .lineTo(x + 3, -9)
+      .lineTo(x + 1.1, -9)
+      .lineTo(x - 0.95, 0);
+  }
+  const light = new THREE.Mesh(
+    new THREE.ShapeGeometry(beam).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xfff6c4, transparent: true, opacity: 0.38, depthWrite: false }),
+  );
+  light.position.set(0.4, FLOOR + 0.02, WALL + 0.3);
+  scene.add(light);
+
   // dust in the sunlight
-  const n = 46,
+  const n = 70,
     dust = new THREE.BufferGeometry(),
     at = new Float32Array(n * 3);
   for (let i = 0; i < n; i++)
-    at.set([(Math.random() - 0.62) * 15, Math.random() * 5 - 1.4, Math.random() * 7 - 5], i * 3);
+    at.set([(Math.random() - 0.6) * 26, Math.random() * 5 - 1.4, Math.random() * 7 - 5], i * 3);
   dust.setAttribute('position', new THREE.BufferAttribute(at, 3));
   const motes = new THREE.Points(
     dust,
     new THREE.PointsMaterial({ color: 0xfff6c8, size: 0.07, transparent: true, opacity: 0.8 }),
   );
   scene.add(motes);
-  return (clock) => {
+  const day = new THREE.Color(0xffffff),
+    dusk = new THREE.Color(0x4a55b8);
+  return (clock, night) => {
     motes.position.set(Math.sin(clock * 0.2) * 0.5, Math.sin(clock * 0.31) * 0.35, 0);
+    view.material.color.lerpColors(day, dusk, night);
+    light.material.opacity = 0.38 * (1 - night);
+    lamp.intensity = night * 4;
   };
 }

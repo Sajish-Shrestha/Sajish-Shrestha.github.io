@@ -26,6 +26,18 @@ if (location.protocol.startsWith('http') && self === top)
       box.append(frame);
       link.replaceWith(box);
       frame.focus();
+      // phone-shaped video, so the page gives it the tall layout; walking away puts the picture back
+      const article = box.closest('article');
+      article.classList.add('tall');
+      dispatchEvent(new Event('cup-changed'));
+      addEventListener(
+        'hashchange',
+        () => {
+          box.replaceWith(link);
+          article.classList.remove('tall');
+        },
+        { once: true },
+      );
     });
   }
 

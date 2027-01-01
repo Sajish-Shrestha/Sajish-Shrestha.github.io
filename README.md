@@ -15,6 +15,9 @@ A plain HTML, CSS and JavaScript website with a playable 3D mini game, Bug Bash.
 | `js/page.js` | Eyes that follow the pointer, video behaviour |
 | `js/game/settings.js` | Bug Bash numbers: round length, speed, points, ranks |
 | `js/game/main.js` | Bug Bash rules, score, input and frame loop |
+| `css/room.css` | The walk-around layout: signs, panels and trailers on cups |
+| `js/game/tour.js` | Camera spots and moving between them |
+| `js/game/fridge.js` | The fridge and one ramen cup per game |
 | `js/game/room.js` | The messy bedroom: floor, window and everything lying around |
 | `js/game/world.js`, `bugs.js`, `hammer.js`, `goo.js` | The ramen table, television, bugs, mallet and splats |
 | `js/game/shapes.js`, `sound.js` | Toon shading helpers and beeps |
@@ -33,4 +36,9 @@ Then open http://localhost:8000.
 ## Add a game
 
 1. Put the video (MP4) and a poster image (JPG) in `media/`.
-2. In `index.html`, copy one `<article>` under "My games" and change its text and file names. For a tall phone video, copy the Up & Up one.
+2. In `index.html`, copy one `<article>` under "My games" and change its text and file names. For a tall phone video, copy the Up & Up one. Give it its own `id`.
+3. The fridge gets a cup for it by itself. `ROWS` in `js/game/fridge.js` sets how many cups stand on each shelf; the last cup is the "Other games" one.
+
+## The room and the plain page
+
+With 3D, the site is a room you walk around in, and each spot has its own address, such as `#work` or `#chaos-wars`. Without 3D, the same content shows as a normal scrolling page.

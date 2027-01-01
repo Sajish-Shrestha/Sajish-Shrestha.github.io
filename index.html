@@ -6,7 +6,7 @@
     <title>Sajish Shrestha</title>
     <meta
       name="claude:search"
-      content="Personal portfolio website of a game developer with a playable 3D mini game, Bug Bash: cartoon bugs climb out of nine bowls of ramen and visitors smash them with a giant mallet, like whack-a-mole, with combos, a boss and a timer. Below are games, about, skills and contact sections styled like manga panels. The first screen is a messy anime bedroom at sunset with a television that has a face."
+      content="Personal portfolio website of a game developer with a playable 3D mini game, Bug Bash: cartoon bugs climb out of nine bowls of ramen and visitors smash them with a giant mallet, like whack-a-mole, with combos, a boss and a timer. Below are games, about, skills and contact sections styled like manga panels. The page is one messy anime bedroom at sunset that visitors walk around in: the games are ramen cups in the fridge."
     />
     <meta name="description" content="Sajish Shrestha, game developer. Games, skills and contact." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/games.css" />
     <link rel="stylesheet" href="css/sections.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/room.css" />
     <script type="importmap">
       {
         "imports": {
@@ -63,8 +64,8 @@
       <div class="wrap">
         <header>
           <nav aria-label="Main">
-            <a href="#work">Games</a><a href="#about">About</a><a href="#skills">Skills</a
-            ><a href="#contact">Contact</a>
+            <a href="#work">Games</a><a class="in-room" href="#bugbash">Bug Bash</a> <a href="#about">About</a
+            ><a href="#skills">Skills</a><a href="#contact">Contact</a>
           </nav>
         </header>
         <div class="intro">
@@ -111,7 +112,7 @@
         <div class="wrap">
           <h2>My games <span class="jp" lang="ja" aria-hidden="true">ゲーム</span></h2>
 
-          <article>
+          <article id="chaos-wars">
             <div class="shot film">
               <video
                 controls
@@ -137,7 +138,7 @@
             </div>
           </article>
 
-          <article>
+          <article id="ashbound">
             <div class="shot film">
               <video
                 controls
@@ -161,7 +162,7 @@
             </div>
           </article>
 
-          <article>
+          <article id="swinger">
             <div class="shot film">
               <video
                 controls
@@ -187,7 +188,7 @@
             </div>
           </article>
 
-          <article>
+          <article id="hookwars">
             <div class="shot film">
               <video
                 controls
@@ -214,7 +215,7 @@
             </div>
           </article>
 
-          <article class="tall">
+          <article id="up-and-up" class="tall">
             <div class="shot film player">
               <video
                 controls
@@ -236,7 +237,7 @@
           </article>
 
           <h2 class="sub" id="other">Other games</h2>
-          <article class="ktm">
+          <article id="ktm-runner" class="ktm">
             <a
               class="shot video"
               style="background: #8fd8ff"
@@ -490,6 +491,11 @@
         </div>
       </section>
     </main>
+    <nav class="walk" aria-label="Move around" hidden>
+      <a href="#work" aria-label="Previous game">Previous</a>
+      <a href="#top">Back to the room</a>
+      <a href="#work" aria-label="Next game">Next</a>
+    </nav>
     <footer><div class="wrap">© 2026 Sajish Shrestha</div></footer>
   </body>
 </html>

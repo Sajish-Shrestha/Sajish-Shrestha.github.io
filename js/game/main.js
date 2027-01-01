@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { BROTH, ROUND, EVERY, STAY, BOSS_AT, BOSS_AGAIN, KINDS, RANKS } from './settings.js';
 import { buildWorld } from './world.js';
 import { buildRoom } from './room.js';
+import { buildFridge } from './fridge.js';
+import { buildTour } from './tour.js';
 import { buildHoles, wear } from './bugs.js';
 import { buildHammer } from './hammer.js';
 import { buildGoo } from './goo.js';
@@ -37,12 +39,13 @@ function start() {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 80);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9a6ff, 1.7));
+  const sky = new THREE.HemisphereLight(0xffffff, 0xd9a6ff, 1.7);
+  scene.add(sky);
   const sun = new THREE.DirectionalLight(0xffffff, 1.9);
-  sun.position.set(-5, 11, 7);
+  sun.position.set(-12, 26, 17);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 });
+  sun.shadow.mapSize.set(4096, 2048);
+  Object.assign(sun.shadow.camera, { left: -17, right: 13, top: 11, bottom: -9, near: 1, far: 60 });
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
 
@@ -51,10 +54,23 @@ function start() {
   const holes = buildHoles(scene, spots);
   const hammer = buildHammer(scene);
   const { gooColors, splat, moveGoo } = buildGoo(scene);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fridge = buildFridge(scene, [...document.querySelectorAll('.work article')], () => render());
+  const tour = buildTour({
+    camera,
+    canvas,
+    fridge,
+    reduced,
+    onMove: (spot) => {
+      if (spot === 'bugbash') return;
+      if (playing) endGame(true); // walking away ends the round
+      shoutText.textContent = '';
+      hero.classList.remove('mouse');
+    },
+  });
   const aim = { x: 0, z: 0, y: 0, swing: 1 };
 
   // --- Game state
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let playing = false,
     score = 0,
     best = 0,
@@ -254,7 +270,7 @@ function start() {
   }
 
   function startGame() {
-    if (playing || performance.now() - overAt < 700) return; // a late click should not restart
+    if (playing || !tour.at('bugbash') || performance.now() - overAt < 700) return; // a late click should not restart
     playing = true;
     score = combo = played = 0;
     left = ROUND;
@@ -271,14 +287,12 @@ function start() {
     tip.textContent = matchMedia('(hover: hover)').matches
       ? 'Click the bugs, or use the keys Q W E, A S D and Z X C.'
       : 'Tap the bugs. Do not tap the gifts.';
-    const view = canvas.getBoundingClientRect();
-    if (view.bottom > innerHeight + 8 || view.top < -8) hero.scrollIntoView({ block: 'end', behavior: 'instant' });
     showHud();
     showTime();
     shout('Smash!', 0.9);
     updateLoop();
   }
-  function endGame() {
+  function endGame(quiet) {
     playing = false;
     overAt = performance.now();
     boss = null;
@@ -298,6 +312,7 @@ function start() {
     playButton.textContent = 'Play again';
     const rank = RANKS.filter(([n]) => score >= n).pop()[1];
     tip.textContent = `${score} points${record ? ', your new best' : `. Your best is ${best}`}. Rank: ${rank}.`;
+    if (quiet) return;
     playButton.focus({ preventScroll: true });
     [523, 659, 784, 1046].forEach((f, i) => beep(f, f, 0.16, 'square', i * 0.11));
     spawnIn = 1.5;
@@ -385,7 +400,9 @@ function start() {
   }
 
   function pose(dt) {
-    moveRoom(clock);
+    moveRoom(clock, tour.night());
+    sky.intensity = 1.7 - tour.night() * 1;
+    sun.intensity = 1.9 - tour.night() * 1.6;
     // hammer: down fast, back up slowly
     const k = aim.swing,
       down = k < 0.12 ? k / 0.12 : Math.max(0, 1 - (k - 0.25) / 0.75);
@@ -417,15 +434,17 @@ function start() {
   // --- Loop, resize, visibility
   const timer = new THREE.Timer();
   timer.connect(document);
-  const home = new THREE.Vector3();
   const render = () => {
-    const s = reduced.matches ? 0 : shake * 0.05;
-    camera.position.set(home.x + Math.sin(clock * 91) * s, home.y + Math.cos(clock * 77) * s, home.z);
+    if (shake && tour.at('bugbash') && !reduced.matches) {
+      camera.position.x += Math.sin(clock * 91) * shake * 0.05;
+      camera.position.y += Math.cos(clock * 77) * shake * 0.05;
+    }
     renderer.render(scene, camera);
   };
   const tick = (time) => {
     timer.update(time);
     let dt = Math.min(timer.getDelta(), 0.05);
+    tour.update(dt, clock);
     if (freeze > 0) {
       freeze -= dt;
       dt *= 0.15;
@@ -446,16 +465,8 @@ function start() {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const phone = w <= 1100,
-      tall = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const dist = Math.max(10.8 / tall, (phone ? 8 : 14.4) / (tall * camera.aspect));
-    const pitch = 0.68;
-    home.set(0, 0.75 + Math.sin(pitch) * dist, -1 + Math.cos(pitch) * dist);
-    camera.position.copy(home);
-    camera.lookAt(0, 0.75, -1);
-    // the board sits on the right on wide screens and in the middle on phones
-    camera.setViewOffset(w, h, phone ? 0 : -w * 0.21, phone ? 0 : -h * 0.035, w, h);
-    camera.updateMatrixWorld();
+    camera.updateProjectionMatrix();
+    tour.resize();
     render();
   };
   new ResizeObserver(resize).observe(canvas);
@@ -469,7 +480,7 @@ function start() {
     return [e.clientX - r.left, e.clientY - r.top];
   };
   canvas.addEventListener('pointermove', (e) => {
-    hero.classList.toggle('mouse', e.pointerType === 'mouse');
+    hero.classList.toggle('mouse', e.pointerType === 'mouse' && tour.at('bugbash'));
     pointerPx = e.pointerType === 'mouse' ? local(e) : null;
   });
   canvas.addEventListener('pointerleave', () => {
@@ -491,7 +502,10 @@ function start() {
     pad = [7, 8, 9, 4, 5, 6, 1, 2, 3].map((n) => 'Numpad' + n);
   addEventListener('keydown', (e) => {
     if (!playing || !visible || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.code === 'Escape') return endGame();
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      return endGame();
+    }
     const i = Math.max(keys.indexOf(e.code), pad.indexOf(e.code));
     if (i < 0) return;
     e.preventDefault();
@@ -499,13 +513,15 @@ function start() {
   });
 
   showSound();
+  hero.classList.add('ready');
+  tour.start();
   resize();
+  tour.update(0, clock);
   step(0.01);
   pose(0);
   updateLoop();
   playUi.hidden = false;
-  hero.classList.add('ready');
-  if (location.hash === '#debug')
+  if (location.search === '?debug')
     window.hero3d = {
       info: renderer.info,
       step,
